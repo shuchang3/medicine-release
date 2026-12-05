@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.env
+*.log
+
+# 前端依赖
+node_modules/
+dist/
+npm-debug.log
+
+# IDE 配置
+.vscode/
+.idea/
+*.swp
+*.swo

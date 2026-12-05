@@ -3,6 +3,7 @@
 # 直接 print 会抛 UnicodeEncodeError，导致启动中断或模型初始化残留在半成品状态。
 # 这里把标准输出/错误流强制切到 UTF-8（errors="replace" 兜底，绝不因日志再抛异常）。
 import sys as _sys
+
 try:
     _sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     _sys.stderr.reconfigure(encoding="utf-8", errors="replace")
@@ -67,7 +68,14 @@ except ImportError as e:
     disease_types = []
 
 app = Flask(__name__)
+# ================= [新增] 药品库存管理模块 =================
+from blueprint.drug import drug_bp
 
+# 注册药品库存管理蓝图
+app.register_blueprint(drug_bp)
+
+# 兼容原项目 Vue 代理转发路径
+app.register_blueprint(drug_bp, url_prefix="/drug", name="drug_proxy")
 # ================= [新增] AI 引擎初始化 =================
 ai_engine = None
 

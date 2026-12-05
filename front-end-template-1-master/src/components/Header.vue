@@ -103,7 +103,7 @@ export default {
         }
     #header{
         display: flex;
-        padding: 10px 150px 0 150px;
+        padding: 10px 60px 60px;
         align-items: center;
         justify-content: space-between;
         #header-left{
@@ -116,9 +116,10 @@ export default {
             display: flex;
             .header-nav-item{
                 margin-right: 15px;
-                padding:10px 40px;
+                padding:10px 22px;
                 border: 1px solid transparent;
                 border-radius: 80px;
+                white-space: nowrap;
             }
             .header-nav-item.active{
                 background: #1b2d4a;
