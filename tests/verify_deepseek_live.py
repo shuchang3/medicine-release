@@ -44,7 +44,7 @@ except Exception as exc:
         report["http_status"] = exc.status_code
 
 report["elapsed_ms"] = round((time.monotonic() - started) * 1000)
-output = ROOT / "docs" / "ai-chat-acceptance" / "deepseek-live.json"
+output = ROOT / "docs" / "ai对话功能补充说明，时序图和验收材料" / "ai-chat-acceptance" / "deepseek-live.json"
 output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(report, ensure_ascii=True, indent=2))
 sys.exit(0 if report["status"] == "passed" else 1)

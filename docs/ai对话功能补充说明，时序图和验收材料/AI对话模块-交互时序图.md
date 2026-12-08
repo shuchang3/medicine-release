@@ -55,7 +55,7 @@
 修改 `diagrams.json` 后，在仓库根目录执行：
 
 ```powershell
-node docs/ai-chat-diagrams/build-diagrams.cjs
+node "docs/ai对话功能补充说明，时序图和验收材料/ai-chat-diagrams/build-diagrams.cjs"
 ```
 
 该命令生成 Mermaid 和 SVG。需要重新导出 PNG 时，可通过 `--sharp-root` 指向本机已有的 sharp 包目录；本次使用应用已捆绑的运行库完成导出，没有安装依赖或修改环境。PNG 与 SVG 已随交付提供，查看和插入报告不要求运行渲染器。

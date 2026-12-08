@@ -64,7 +64,7 @@ flowchart LR
 | 模型配置 | 既有 `.env` 中的 `DEEPSEEK_API_KEY`；不把真实值放进前端或文档 |
 | 模型请求 | `deepseek-chat`，`stream=False`，整段返回，SDK 自动重试关闭 |
 
-使用本机现有可用解释器运行 `websocket_chat.py`，或使用现有 `start-websocket.bat`；前端使用现有 `front-end-template-1-master/start-dev.bat`。完整启动说明见 [运行手册](运行手册.md)。本交付步骤没有改动环境。
+使用本机现有可用解释器运行 `websocket_chat.py`，或使用现有 `start-websocket.bat`；前端使用现有 `front-end-template-1-master/start-dev.bat`。完整启动说明见 [运行手册](../运行手册.md)。本交付步骤没有改动环境。
 
 握手的 `model_ready` 仅代表初始化配置可用，不保证外部密钥有效或网络通畅。缺少/空白/已识别占位密钥、或初始化失败时，连接仍可建立，页面显示模型未配置并禁用发送；直接提交请求会收到 `MODEL_NOT_CONFIGURED`。
 
