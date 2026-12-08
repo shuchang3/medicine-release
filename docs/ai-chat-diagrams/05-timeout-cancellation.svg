@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="1611" viewBox="0 0 1130 1611" role="img" aria-labelledby="title desc">
+<title id="title">超时、取消及迟到结果</title><desc id="desc">生产截止：后端 60 秒，前端 75 秒；本地终态不被迟到成功覆盖。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24597b"/></marker></defs>
+<rect width="1130" height="1611" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, SimSun, Arial, sans-serif">
+<text x="32" y="38" font-size="25" text-anchor="start" fill="#18354a"><tspan x="32" dy="0">超时、取消及迟到结果</tspan></text>
+<text x="32" y="69" font-size="15" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">生产截止：后端 60 秒，前端 75 秒；本地终态不被迟到成功覆盖。</tspan></text>
+<rect x="24" y="395" width="1082" height="830" rx="5" fill="#f4f8fb" stroke="#92aec1"/>
+<text x="39" y="423" font-size="16" text-anchor="start" fill="#18354a"><tspan x="39" dy="0">alt / 后端 60 秒截止，终态正常送达</tspan></text>
+<line x1="100" y1="135" x2="100" y2="1549" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="14" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="100" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="100" dy="0">用户</tspan></text>
+<line x1="360" y1="135" x2="360" y2="1549" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="274" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="360" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="360" dy="0">聊天前端</tspan></text>
+<line x1="620" y1="135" x2="620" y2="1549" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="534" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="620" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">聊天后端</tspan></text>
+<line x1="880" y1="135" x2="880" y2="1549" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="794" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="880" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="880" dy="0">DeepSeek</tspan></text>
+<rect x="369" y="155" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="175" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">1. message：A、R1</tspan></text>
+<line x1="360" y1="192" x2="620" y2="192" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="231" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="490" y="251" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">2. accepted，并启动独立截</tspan><tspan x="490" dy="24">止计时</tspan></text>
+<line x1="620" y1="292" x2="360" y2="292" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="629" y="319" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="750" y="339" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="750" dy="0">3. 模型调用可能仍在等待</tspan></text>
+<line x1="620" y1="356" x2="880" y2="356" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="441" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="490" y="461" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">4. MODEL_TIMEOUT</tspan><tspan x="490" dy="24">结束前端等待</tspan></text>
+<line x1="620" y1="502" x2="360" y2="502" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<line x1="24" y1="529" x2="1106" y2="529" stroke="#92aec1" stroke-dasharray="7 5"/>
+<text x="39" y="557" font-size="16" text-anchor="start" fill="#18354a"><tspan x="39" dy="0">else / 后端终态未送达，前端等满 75 秒</tspan></text>
+<rect x="352.5" y="575" width="215" height="52" rx="4" fill="#ffffff"/>
+<text x="460" y="595" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">5. 本地 timed_out，恢</tspan><tspan x="460" dy="24">复输入</tspan></text>
+<path d="M 360 636 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="663" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="683" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">6. cancel_request：A、R1</tspan></text>
+<line x1="360" y1="700" x2="620" y2="700" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="739" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="759" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">7. 取消确认或原缓存终态</tspan></text>
+<line x1="620" y1="776" x2="360" y2="776" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="352.5" y="815" width="215" height="52" rx="4" fill="#ffffff"/>
+<text x="460" y="835" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">8. 只确认旧任务结束</tspan><tspan x="460" dy="24">不把本地超时改为成功</tspan></text>
+<path d="M 360 876 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="24" y1="903" x2="1106" y2="903" stroke="#92aec1" stroke-dasharray="7 5"/>
+<text x="39" y="931" font-size="16" text-anchor="start" fill="#18354a"><tspan x="39" dy="0">else / 用户在截止前主动取消</tspan></text>
+<rect x="109" y="949" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="969" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">9. 点击取消等待</tspan></text>
+<line x1="100" y1="986" x2="360" y2="986" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="1025" width="242" height="76" rx="4" fill="#ffffff"/>
+<text x="490" y="1045" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">10. 本地 cancelled</tspan><tspan x="490" dy="24">发送 cancel_request：A、</tspan><tspan x="490" dy="24">R1</tspan></text>
+<line x1="360" y1="1110" x2="620" y2="1110" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="1137" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="490" y="1157" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">11. cancelled 或原缓存终</tspan><tspan x="490" dy="24">态</tspan></text>
+<line x1="620" y1="1198" x2="360" y2="1198" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="629" y="1245" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="750" y="1265" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="750" dy="0">12. 旧调用可能迟到返回</tspan></text>
+<line x1="880" y1="1282" x2="620" y2="1282" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="612.5" y="1321" width="215" height="100" rx="4" fill="#ffffff"/>
+<text x="720" y="1341" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="720" dy="0">13. 检查请求已失效，丢</tspan><tspan x="720" dy="24">弃结果</tspan><tspan x="720" dy="24">实际任务退出时释放调用额</tspan><tspan x="720" dy="24">度</tspan></text>
+<path d="M 620 1430 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="50" y="1457" width="1030" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="1482" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">本地超时/取消后，重试先确认旧逻辑任务结束；15 秒无法确认则提示重连后手动重试。取消不保证立即终止外部计算。</tspan></text>
+<text x="32" y="1587" font-size="14" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">实线：请求 / 操作   虚线：返回 / 通知   聊天后端合并事件入口、协议服务与模型适配层</tspan></text>
+</g></svg>

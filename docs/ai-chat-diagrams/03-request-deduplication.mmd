@@ -1,0 +1,19 @@
+sequenceDiagram
+    autonumber
+    participant F as 聊天前端
+    participant B as 聊天后端
+    participant M as DeepSeek
+    F->>B: 首次 message：A、R1
+    B->>B: 登记指纹和 pending
+    B-->>F: accepted：A、R1
+    B->>M: 原模型尝试，仅启动一次
+    Note over F,M: 下方按重发到达时的状态分支；省略原尝试正常完成和缓存的详细过程。
+    F->>B: 重复发送 A、R1
+    alt 相同载荷，原请求仍 pending
+    B-->>F: 只重发 accepted
+    else 相同载荷，原请求已有终态
+    B-->>F: 只重放缓存终态
+    else 同标识，但问题或 history 改变
+    B-->>F: REQUEST_CONFLICT<br/>affects_request=false
+    end
+    Note over F,M: 上述重发分支均不再调用模型；冲突提示不得覆盖原任务。删除标记的优先级高于旧结果缓存。

@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant F as 聊天前端
+    participant L as 浏览器历史
+    participant B as 聊天后端
+    participant M as DeepSeek
+    Note over U,M: 前提：当前对话已有成功历史，且可能有一个等待中的问题；网络或服务连接中断。
+    F->>F: 清理定时器和离线发送队列<br/>等待中的问题标为 interrupted
+    F->>L: 保留历史和中断状态
+    B->>B: 清理旧 sid 的状态与缓存<br/>旧任务结果不投递到新连接
+    U->>F: 刷新页面或重新连接
+    F->>L: 读取原对话与已完成问答
+    L-->>F: 历史记录与中断问题
+    F->>B: 建立新的 Socket.IO 连接
+    B-->>F: connected：版本与 model_ready
+    Note over U,M: 此时只恢复显示和连接，不自动发起模型调用；新 sid 不继承旧连接的请求结果缓存。
+    U->>F: 手动重试，或放弃后提新问题
+    F->>B: 新请求 ID + 已完成 history<br/>当前问题仅放 content 一次
+    B->>M: 用新快照构造模型输入
+    M-->>B: 新尝试结果
+    B-->>F: 按新对话/请求标识返回
+    Note over U,M: 跨连接或服务重启后的手动重试可能再次调用外部模型，不承诺跨连接恰好一次。

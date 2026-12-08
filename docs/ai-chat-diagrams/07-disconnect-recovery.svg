@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="1555" viewBox="0 0 1390 1555" role="img" aria-labelledby="title desc">
+<title id="title">断线、刷新与上下文恢复</title><desc id="desc">浏览器历史是恢复来源；新连接不自动重发未完成问题。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24597b"/></marker></defs>
+<rect width="1390" height="1555" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, SimSun, Arial, sans-serif">
+<text x="32" y="38" font-size="25" text-anchor="start" fill="#18354a"><tspan x="32" dy="0">断线、刷新与上下文恢复</tspan></text>
+<text x="32" y="69" font-size="15" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">浏览器历史是恢复来源；新连接不自动重发未完成问题。</tspan></text>
+<line x1="100" y1="135" x2="100" y2="1493" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="14" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="100" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="100" dy="0">用户</tspan></text>
+<line x1="360" y1="135" x2="360" y2="1493" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="274" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="360" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="360" dy="0">聊天前端</tspan></text>
+<line x1="620" y1="135" x2="620" y2="1493" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="534" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="620" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">浏览器历史</tspan></text>
+<line x1="880" y1="135" x2="880" y2="1493" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="794" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="880" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="880" dy="0">聊天后端</tspan></text>
+<line x1="1140" y1="135" x2="1140" y2="1493" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="1054" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="1140" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="1140" dy="0">DeepSeek</tspan></text>
+<rect x="50" y="155" width="1290" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="180" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">前提：当前对话已有成功历史，且可能有一个等待中的问题；网络或服务连接中断。</tspan></text>
+<rect x="352.5" y="224" width="215" height="100" rx="4" fill="#ffffff"/>
+<text x="460" y="244" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">1. 清理定时器和离线发送</tspan><tspan x="460" dy="24">队列</tspan><tspan x="460" dy="24">等待中的问题标为</tspan><tspan x="460" dy="24">interrupted</tspan></text>
+<path d="M 360 333 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="360" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="380" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">2. 保留历史和中断状态</tspan></text>
+<line x1="360" y1="397" x2="620" y2="397" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="872.5" y="436" width="215" height="76" rx="4" fill="#ffffff"/>
+<text x="980" y="456" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="980" dy="0">3. 清理旧 sid 的状态与</tspan><tspan x="980" dy="24">缓存</tspan><tspan x="980" dy="24">旧任务结果不投递到新连接</tspan></text>
+<path d="M 880 521 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="109" y="548" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="568" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">4. 刷新页面或重新连接</tspan></text>
+<line x1="100" y1="585" x2="360" y2="585" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="624" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="644" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">5. 读取原对话与已完成问答</tspan></text>
+<line x1="360" y1="661" x2="620" y2="661" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="700" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="720" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">6. 历史记录与中断问题</tspan></text>
+<line x1="620" y1="737" x2="360" y2="737" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="390" y="776" width="460" height="28" rx="4" fill="#ffffff"/>
+<text x="620" y="796" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">7. 建立新的 Socket.IO 连接</tspan></text>
+<line x1="360" y1="813" x2="880" y2="813" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="390" y="852" width="460" height="28" rx="4" fill="#ffffff"/>
+<text x="620" y="872" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">8. connected：版本与 model_ready</tspan></text>
+<line x1="880" y1="889" x2="360" y2="889" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="50" y="928" width="1290" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="953" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">此时只恢复显示和连接，不自动发起模型调用；新 sid 不继承旧连接的请求结果缓存。</tspan></text>
+<rect x="109" y="997" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="230" y="1017" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">9. 手动重试，或放弃后提新</tspan><tspan x="230" dy="24">问题</tspan></text>
+<line x1="100" y1="1058" x2="360" y2="1058" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="390" y="1085" width="460" height="52" rx="4" fill="#ffffff"/>
+<text x="620" y="1105" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">10. 新请求 ID + 已完成 history</tspan><tspan x="620" dy="24">当前问题仅放 content 一次</tspan></text>
+<line x1="360" y1="1146" x2="880" y2="1146" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="889" y="1173" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="1010" y="1193" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="1010" dy="0">11. 用新快照构造模型输入</tspan></text>
+<line x1="880" y1="1210" x2="1140" y2="1210" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="889" y="1249" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="1010" y="1269" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="1010" dy="0">12. 新尝试结果</tspan></text>
+<line x1="1140" y1="1286" x2="880" y2="1286" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="390" y="1325" width="460" height="28" rx="4" fill="#ffffff"/>
+<text x="620" y="1345" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">13. 按新对话/请求标识返回</tspan></text>
+<line x1="880" y1="1362" x2="360" y2="1362" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="50" y="1401" width="1290" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="1426" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">跨连接或服务重启后的手动重试可能再次调用外部模型，不承诺跨连接恰好一次。</tspan></text>
+<text x="32" y="1531" font-size="14" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">实线：请求 / 操作   虚线：返回 / 通知   聊天后端合并事件入口、协议服务与模型适配层</tspan></text>
+</g></svg>
