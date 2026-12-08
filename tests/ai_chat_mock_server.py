@@ -30,6 +30,8 @@ def model(messages, timeout):
     content = messages[-1]["content"]
     if content.startswith("[slow]"):
         time.sleep(0.4)
+    if content.startswith("[hold]"):
+        time.sleep(12)
     if content.startswith("[fail-once]"):
         with lock:
             attempts[content] = attempts.get(content, 0) + 1
@@ -44,8 +46,25 @@ def model(messages, timeout):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--ui-dir", type=Path)
+    parser.add_argument("--model-timeout", type=float, default=60)
+    parser.add_argument("--unconfigured", action="store_true")
     args = parser.parse_args()
-    app, socketio, service = create_app(model=model)
+    app, socketio, service = create_app(model=None if args.unconfigured else model,
+                                       timeout_seconds=args.model_timeout)
+    if args.ui_dir:
+        from flask import send_from_directory
+        ui_dir = args.ui_dir.resolve()
+        if not ui_dir.is_relative_to((ROOT / "deploy" / ".run").resolve()):
+            parser.error("acceptance UI must be built under deploy/.run")
+
+        @app.route("/")
+        def index():
+            return send_from_directory(ui_dir, "index.html")
+
+        @app.route("/<path:filename>")
+        def assets(filename):
+            return send_from_directory(ui_dir, filename)
     logging.getLogger("werkzeug").setLevel(logging.CRITICAL)
     http = make_server("127.0.0.1", args.port, app, threaded=True)
     print("AI_CHAT_TEST_READY:" + json.dumps({"port": http.server_port}), flush=True)

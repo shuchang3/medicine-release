@@ -1,0 +1,81 @@
+{
+  "date": "2026-12-08",
+  "scope": "isolated production chat component with loopback mock model",
+  "mock_deadline_seconds": 10,
+  "checks": [
+    {
+      "name": "normal_reply",
+      "passed": true
+    },
+    {
+      "name": "rename",
+      "passed": true
+    },
+    {
+      "name": "switch_while_A_pending_and_send_B",
+      "passed": true
+    },
+    {
+      "name": "cancel_and_abandon",
+      "passed": true
+    },
+    {
+      "name": "failure_then_retry_single_question_row",
+      "passed": true
+    },
+    {
+      "name": "server_timeout_restores_input",
+      "passed": true
+    },
+    {
+      "name": "mobile_drawer_switch",
+      "passed": true
+    },
+    {
+      "name": "refresh_restores_history",
+      "passed": true
+    },
+    {
+      "name": "refresh_pending_marks_interrupted",
+      "passed": true
+    },
+    {
+      "name": "delete_synthetic_conversation",
+      "passed": true
+    },
+    {
+      "name": "shift_enter_newline_and_enter_send",
+      "passed": true
+    },
+    {
+      "name": "service_stop_restores_input",
+      "passed": true
+    },
+    {
+      "name": "reconnect_does_not_resend",
+      "passed": true
+    },
+    {
+      "name": "new_question_after_service_restart",
+      "passed": true
+    },
+    {
+      "name": "mobile_new_conversation_closes_drawer",
+      "passed": true
+    }
+  ],
+  "viewports": [
+    {
+      "width": 375,
+      "height": 812,
+      "page_scroll_width": 375
+    },
+    {
+      "width": 812,
+      "height": 375,
+      "page_scroll_width": 812,
+      "document_height": 404
+    }
+  ],
+  "unexpected_type_errors": 0
+}

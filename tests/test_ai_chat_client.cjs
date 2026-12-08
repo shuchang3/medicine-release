@@ -427,6 +427,8 @@ test('Vue 2 reactive snapshots keep drafts per conversation and expose the corre
     sockets[0].server('response', { ...packet, type: 'response', content: 'A 的回答' });
     assert.equal(vm.currentMessages.length, 0);
     vm.switchConversation(a); assert.equal(vm.currentMessages[1].content, 'A 的回答'); assert.equal(vm.isLoading, false);
+    global.window.innerWidth = 375; vm.sidebarVisible = true; vm.createNewChat();
+    assert.equal(vm.sidebarVisible, false, 'new mobile conversation must reveal the input');
     vm.inputMessage = '尚未完成'; vm.sendMessage();
   } finally {
     vm.$destroy(); assert.equal(events.size, 0); global.window = previousWindow;

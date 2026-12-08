@@ -1,0 +1,10 @@
+{
+  "checked_at": "2026-12-08T04:51:50.380323+00:00",
+  "provider": "DeepSeek",
+  "endpoint": "https://api.deepseek.com",
+  "requested_model": "deepseek-chat",
+  "status": "passed",
+  "model": "deepseek-flash",
+  "expected_reply_received": true,
+  "elapsed_ms": 2696
+}

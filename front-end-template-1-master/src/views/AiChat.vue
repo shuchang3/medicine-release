@@ -265,7 +265,10 @@ export default {
   },
   methods: {
     createNewChat() {
-      if (this._chatClient.createConversation()) this.focusInput();
+      if (this._chatClient.createConversation()) {
+        if (window.innerWidth <= 768) this.sidebarVisible = false;
+        this.focusInput();
+      }
     },
     switchConversation(id) {
       this._chatClient.switchConversation(id);
