@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant F as 聊天前端
+    participant L as 浏览器历史
+    participant B as 聊天后端
+    participant M as DeepSeek
+    U->>F: 输入问题并发送
+    F->>L: 读取本对话已完成问答
+    L-->>F: 已完成历史快照
+    F->>F: 生成新 request_id<br/>登记原对话和等待状态
+    F->>B: message：版本、两个 ID<br/>content 与 history 对象
+    B->>B: 校验载荷、额度与重复请求<br/>登记 pending
+    B-->>F: response：accepted + 两个 ID
+    B->>M: 系统提示 + history + 当前问题<br/>整段回复请求，剩余截止时间
+    M-->>B: 返回有效文本
+    B->>B: 原子确认仍 pending<br/>缓存成功终态
+    B-->>F: response：response<br/>content + 原对话与请求 ID
+    F->>F: 校验连接代次和原请求<br/>结束等待，只落入一次
+    F->>L: 保存成功的完整问答对
+    F-->>U: 在原对话显示回答

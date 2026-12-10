@@ -1,0 +1,24 @@
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant F as 聊天前端
+    participant B as 聊天后端
+    participant M as DeepSeek
+    F->>B: message：A、R1
+    B-->>F: accepted，并启动独立截止计时
+    B->>M: 模型调用可能仍在等待
+    alt 后端 60 秒截止，终态正常送达
+    B-->>F: MODEL_TIMEOUT<br/>结束前端等待
+    else 后端终态未送达，前端等满 75 秒
+    F->>F: 本地 timed_out，恢复输入
+    F->>B: cancel_request：A、R1
+    B-->>F: 取消确认或原缓存终态
+    F->>F: 只确认旧任务结束<br/>不把本地超时改为成功
+    else 用户在截止前主动取消
+    U->>F: 点击取消等待
+    F->>B: 本地 cancelled<br/>发送 cancel_request：A、R1
+    B-->>F: cancelled 或原缓存终态
+    end
+    M-->>B: 旧调用可能迟到返回
+    B->>B: 检查请求已失效，丢弃结果<br/>实际任务退出时释放调用额度
+    Note over U,M: 本地超时/取消后，重试先确认旧逻辑任务结束；15 秒无法确认则提示重连后手动重试。取消不保证立即终止外部计算。

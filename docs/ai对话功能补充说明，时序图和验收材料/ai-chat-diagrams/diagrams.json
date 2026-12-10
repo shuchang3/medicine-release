@@ -1,0 +1,160 @@
+[
+  {
+    "id": "01-normal-chat",
+    "title": "正常问答与历史快照",
+    "description": "一次模型尝试的受理、调用和回复归属；accepted 不代表回答完成。",
+    "participants": [{"id":"U","name":"用户","actor":true},{"id":"F","name":"聊天前端"},{"id":"L","name":"浏览器历史"},{"id":"B","name":"聊天后端"},{"id":"M","name":"DeepSeek"}],
+    "rows": [
+      {"kind":"message","from":"U","to":"F","text":"输入问题并发送"},
+      {"kind":"message","from":"F","to":"L","text":"读取本对话已完成问答"},
+      {"kind":"message","from":"L","to":"F","text":"已完成历史快照","reply":true},
+      {"kind":"message","from":"F","to":"F","text":"生成新 request_id\n登记原对话和等待状态"},
+      {"kind":"message","from":"F","to":"B","text":"message：版本、两个 ID\ncontent 与 history 对象"},
+      {"kind":"message","from":"B","to":"B","text":"校验载荷、额度与重复请求\n登记 pending"},
+      {"kind":"message","from":"B","to":"F","text":"response：accepted + 两个 ID","reply":true},
+      {"kind":"message","from":"B","to":"M","text":"系统提示 + history + 当前问题\n整段回复请求，剩余截止时间"},
+      {"kind":"message","from":"M","to":"B","text":"返回有效文本","reply":true},
+      {"kind":"message","from":"B","to":"B","text":"原子确认仍 pending\n缓存成功终态"},
+      {"kind":"message","from":"B","to":"F","text":"response：response\ncontent + 原对话与请求 ID","reply":true},
+      {"kind":"message","from":"F","to":"F","text":"校验连接代次和原请求\n结束等待，只落入一次"},
+      {"kind":"message","from":"F","to":"L","text":"保存成功的完整问答对"},
+      {"kind":"message","from":"F","to":"U","text":"在原对话显示回答","reply":true}
+    ]
+  },
+  {
+    "id": "02-multiple-conversations",
+    "title": "等待时切换对话与回复归属",
+    "description": "示例顺序：A 仍等待，B 先完成；切换页面不取消 A。",
+    "participants": [{"id":"U","name":"用户","actor":true},{"id":"F","name":"聊天前端"},{"id":"B","name":"聊天后端"},{"id":"M","name":"DeepSeek"}],
+    "rows": [
+      {"kind":"message","from":"U","to":"F","text":"在 A 提问"},
+      {"kind":"message","from":"F","to":"B","text":"message：A、R1、A 的 history"},
+      {"kind":"message","from":"B","to":"F","text":"accepted：A、R1","reply":true},
+      {"kind":"message","from":"B","to":"M","text":"调用 A 的独立历史快照"},
+      {"kind":"message","from":"U","to":"F","text":"切换到 B 并提问"},
+      {"kind":"message","from":"F","to":"B","text":"message：B、R2、B 的 history"},
+      {"kind":"message","from":"B","to":"M","text":"调用 B 的独立历史快照"},
+      {"kind":"message","from":"M","to":"B","text":"B 的结果先返回","reply":true},
+      {"kind":"message","from":"B","to":"F","text":"response：B、R2","reply":true},
+      {"kind":"message","from":"F","to":"F","text":"结束 B 的等待\n只更新 B 的消息"},
+      {"kind":"message","from":"M","to":"B","text":"A 的结果随后返回","reply":true},
+      {"kind":"message","from":"B","to":"F","text":"response：A、R1","reply":true},
+      {"kind":"message","from":"F","to":"F","text":"只更新 A，不写入当前 B"},
+      {"kind":"note","text":"同一对话最多一个逻辑活动请求；不同对话可独立等待，仍受每连接实际调用数量上限约束。"}
+    ]
+  },
+  {
+    "id": "03-request-deduplication",
+    "title": "重复请求与冲突处理",
+    "description": "去重键包含实际连接 sid、对话 ID 和请求 ID；不保证跨连接恰好一次。",
+    "participants": [{"id":"F","name":"聊天前端"},{"id":"B","name":"聊天后端"},{"id":"M","name":"DeepSeek"}],
+    "rows": [
+      {"kind":"message","from":"F","to":"B","text":"首次 message：A、R1"},
+      {"kind":"message","from":"B","to":"B","text":"登记指纹和 pending"},
+      {"kind":"message","from":"B","to":"F","text":"accepted：A、R1","reply":true},
+      {"kind":"message","from":"B","to":"M","text":"原模型尝试，仅启动一次"},
+      {"kind":"note","text":"下方按重发到达时的状态分支；省略原尝试正常完成和缓存的详细过程。"},
+      {"kind":"message","from":"F","to":"B","text":"重复发送 A、R1"},
+      {"kind":"alt","text":"相同载荷，原请求仍 pending"},
+      {"kind":"message","from":"B","to":"F","text":"只重发 accepted","reply":true},
+      {"kind":"else","text":"相同载荷，原请求已有终态"},
+      {"kind":"message","from":"B","to":"F","text":"只重放缓存终态","reply":true},
+      {"kind":"else","text":"同标识，但问题或 history 改变"},
+      {"kind":"message","from":"B","to":"F","text":"REQUEST_CONFLICT\naffects_request=false","reply":true},
+      {"kind":"end"},
+      {"kind":"note","text":"上述重发分支均不再调用模型；冲突提示不得覆盖原任务。删除标记的优先级高于旧结果缓存。"}
+    ]
+  },
+  {
+    "id": "04-failure-retry",
+    "title": "调用失败与用户手动重试",
+    "description": "重试复用问题行，使用新的模型请求 ID；失败问题不进入历史。",
+    "participants": [{"id":"U","name":"用户","actor":true},{"id":"F","name":"聊天前端"},{"id":"B","name":"聊天后端"},{"id":"M","name":"DeepSeek"}],
+    "rows": [
+      {"kind":"message","from":"F","to":"B","text":"message：A、R1、问题与历史"},
+      {"kind":"message","from":"B","to":"F","text":"accepted：A、R1","reply":true},
+      {"kind":"message","from":"B","to":"M","text":"调用模型"},
+      {"kind":"message","from":"M","to":"B","text":"网络或限流等可重试失败","reply":true},
+      {"kind":"message","from":"B","to":"F","text":"error：A、R1\nretryable=true，affects_request=true","reply":true},
+      {"kind":"message","from":"F","to":"U","text":"结束加载，展示重试与放弃","reply":true},
+      {"kind":"message","from":"U","to":"F","text":"点击重试"},
+      {"kind":"message","from":"F","to":"F","text":"复用原问题行，生成 R2\n只取此前成功完整问答"},
+      {"kind":"message","from":"F","to":"B","text":"message：A、R2、原问题与历史"},
+      {"kind":"message","from":"B","to":"F","text":"accepted：A、R2","reply":true},
+      {"kind":"message","from":"B","to":"M","text":"一次新的模型尝试"},
+      {"kind":"message","from":"M","to":"B","text":"有效文本","reply":true},
+      {"kind":"message","from":"B","to":"F","text":"成功结果：A、R2","reply":true},
+      {"kind":"message","from":"F","to":"U","text":"原问题行变为成功\n只追加一条助手回复","reply":true},
+      {"kind":"note","text":"凭证等不可重试错误不显示可用重试操作；用户可放弃。若是本地超时，先走取消确认，再进入本图的 R2。"}
+    ]
+  },
+  {
+    "id": "05-timeout-cancellation",
+    "title": "超时、取消及迟到结果",
+    "description": "生产截止：后端 60 秒，前端 75 秒；本地终态不被迟到成功覆盖。",
+    "participants": [{"id":"U","name":"用户","actor":true},{"id":"F","name":"聊天前端"},{"id":"B","name":"聊天后端"},{"id":"M","name":"DeepSeek"}],
+    "rows": [
+      {"kind":"message","from":"F","to":"B","text":"message：A、R1"},
+      {"kind":"message","from":"B","to":"F","text":"accepted，并启动独立截止计时","reply":true},
+      {"kind":"message","from":"B","to":"M","text":"模型调用可能仍在等待"},
+      {"kind":"alt","text":"后端 60 秒截止，终态正常送达"},
+      {"kind":"message","from":"B","to":"F","text":"MODEL_TIMEOUT\n结束前端等待","reply":true},
+      {"kind":"else","text":"后端终态未送达，前端等满 75 秒"},
+      {"kind":"message","from":"F","to":"F","text":"本地 timed_out，恢复输入"},
+      {"kind":"message","from":"F","to":"B","text":"cancel_request：A、R1"},
+      {"kind":"message","from":"B","to":"F","text":"取消确认或原缓存终态","reply":true},
+      {"kind":"message","from":"F","to":"F","text":"只确认旧任务结束\n不把本地超时改为成功"},
+      {"kind":"else","text":"用户在截止前主动取消"},
+      {"kind":"message","from":"U","to":"F","text":"点击取消等待"},
+      {"kind":"message","from":"F","to":"B","text":"本地 cancelled\n发送 cancel_request：A、R1"},
+      {"kind":"message","from":"B","to":"F","text":"cancelled 或原缓存终态","reply":true},
+      {"kind":"end"},
+      {"kind":"message","from":"M","to":"B","text":"旧调用可能迟到返回","reply":true},
+      {"kind":"message","from":"B","to":"B","text":"检查请求已失效，丢弃结果\n实际任务退出时释放调用额度"},
+      {"kind":"note","text":"本地超时/取消后，重试先确认旧逻辑任务结束；15 秒无法确认则提示重连后手动重试。取消不保证立即终止外部计算。"}
+    ]
+  },
+  {
+    "id": "06-delete-conversation",
+    "title": "等待中删除对话",
+    "description": "本地立即删除，服务端保留删除标记；旧结果不能恢复对话。",
+    "participants": [{"id":"U","name":"用户","actor":true},{"id":"F","name":"聊天前端"},{"id":"L","name":"浏览器历史"},{"id":"B","name":"聊天后端"},{"id":"M","name":"DeepSeek"}],
+    "rows": [
+      {"kind":"message","from":"F","to":"B","text":"A、R1 已受理"},
+      {"kind":"message","from":"B","to":"M","text":"A 的模型调用仍在运行"},
+      {"kind":"message","from":"U","to":"F","text":"确认删除 A"},
+      {"kind":"message","from":"F","to":"F","text":"清理 A 的等待与定时器\n移除页面中的 A"},
+      {"kind":"message","from":"F","to":"L","text":"移除 A 的浏览器记录"},
+      {"kind":"message","from":"F","to":"B","text":"delete_conversation：A、D1\nD1 是新的删除请求 ID"},
+      {"kind":"message","from":"B","to":"B","text":"标记 A 已删除\n使活动任务失效，清理结果缓存"},
+      {"kind":"message","from":"B","to":"F","text":"deleted：A、D1","reply":true},
+      {"kind":"message","from":"M","to":"B","text":"旧调用迟到结果","reply":true},
+      {"kind":"message","from":"B","to":"B","text":"不发送为成功，不重建 A\n实际退出后释放额度"},
+      {"kind":"note","text":"前端即使收到更早已发出的结果，也因 A 已不存在而忽略。离线删除仅处理本地，无须向新连接补删。"}
+    ]
+  },
+  {
+    "id": "07-disconnect-recovery",
+    "title": "断线、刷新与上下文恢复",
+    "description": "浏览器历史是恢复来源；新连接不自动重发未完成问题。",
+    "participants": [{"id":"U","name":"用户","actor":true},{"id":"F","name":"聊天前端"},{"id":"L","name":"浏览器历史"},{"id":"B","name":"聊天后端"},{"id":"M","name":"DeepSeek"}],
+    "rows": [
+      {"kind":"note","text":"前提：当前对话已有成功历史，且可能有一个等待中的问题；网络或服务连接中断。"},
+      {"kind":"message","from":"F","to":"F","text":"清理定时器和离线发送队列\n等待中的问题标为 interrupted"},
+      {"kind":"message","from":"F","to":"L","text":"保留历史和中断状态"},
+      {"kind":"message","from":"B","to":"B","text":"清理旧 sid 的状态与缓存\n旧任务结果不投递到新连接"},
+      {"kind":"message","from":"U","to":"F","text":"刷新页面或重新连接"},
+      {"kind":"message","from":"F","to":"L","text":"读取原对话与已完成问答"},
+      {"kind":"message","from":"L","to":"F","text":"历史记录与中断问题","reply":true},
+      {"kind":"message","from":"F","to":"B","text":"建立新的 Socket.IO 连接"},
+      {"kind":"message","from":"B","to":"F","text":"connected：版本与 model_ready","reply":true},
+      {"kind":"note","text":"此时只恢复显示和连接，不自动发起模型调用；新 sid 不继承旧连接的请求结果缓存。"},
+      {"kind":"message","from":"U","to":"F","text":"手动重试，或放弃后提新问题"},
+      {"kind":"message","from":"F","to":"B","text":"新请求 ID + 已完成 history\n当前问题仅放 content 一次"},
+      {"kind":"message","from":"B","to":"M","text":"用新快照构造模型输入"},
+      {"kind":"message","from":"M","to":"B","text":"新尝试结果","reply":true},
+      {"kind":"message","from":"B","to":"F","text":"按新对话/请求标识返回","reply":true},
+      {"kind":"note","text":"跨连接或服务重启后的手动重试可能再次调用外部模型，不承诺跨连接恰好一次。"}
+    ]
+  }
+]

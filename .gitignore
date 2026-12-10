@@ -17,3 +17,13 @@ npm-debug.log
 .idea/
 *.swp
 *.swo
+
+# 模型权重(由 download_weights.py 获取,不入库)
+*.pth
+*.bin
+
+# 发布产物 / 系统文件
+release/
+*.zip
+.DS_Store
+deploy/.run/

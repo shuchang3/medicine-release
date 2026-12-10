@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant F as 聊天前端
+    participant B as 聊天后端
+    participant M as DeepSeek
+    F->>B: message：A、R1、问题与历史
+    B-->>F: accepted：A、R1
+    B->>M: 调用模型
+    M-->>B: 网络或限流等可重试失败
+    B-->>F: error：A、R1<br/>retryable=true，affects_request=true
+    F-->>U: 结束加载，展示重试与放弃
+    U->>F: 点击重试
+    F->>F: 复用原问题行，生成 R2<br/>只取此前成功完整问答
+    F->>B: message：A、R2、原问题与历史
+    B-->>F: accepted：A、R2
+    B->>M: 一次新的模型尝试
+    M-->>B: 有效文本
+    B-->>F: 成功结果：A、R2
+    F-->>U: 原问题行变为成功<br/>只追加一条助手回复
+    Note over U,M: 凭证等不可重试错误不显示可用重试操作；用户可放弃。若是本地超时，先走取消确认，再进入本图的 R2。

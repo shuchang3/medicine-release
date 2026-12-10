@@ -1,0 +1,18 @@
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant F as 聊天前端
+    participant L as 浏览器历史
+    participant B as 聊天后端
+    participant M as DeepSeek
+    F->>B: A、R1 已受理
+    B->>M: A 的模型调用仍在运行
+    U->>F: 确认删除 A
+    F->>F: 清理 A 的等待与定时器<br/>移除页面中的 A
+    F->>L: 移除 A 的浏览器记录
+    F->>B: delete_conversation：A、D1<br/>D1 是新的删除请求 ID
+    B->>B: 标记 A 已删除<br/>使活动任务失效，清理结果缓存
+    B-->>F: deleted：A、D1
+    M-->>B: 旧调用迟到结果
+    B->>B: 不发送为成功，不重建 A<br/>实际退出后释放额度
+    Note over U,M: 前端即使收到更早已发出的结果，也因 A 已不存在而忽略。离线删除仅处理本地，无须向新连接补删。

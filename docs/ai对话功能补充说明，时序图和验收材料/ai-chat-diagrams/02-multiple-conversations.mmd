@@ -1,0 +1,20 @@
+sequenceDiagram
+    autonumber
+    actor U as 用户
+    participant F as 聊天前端
+    participant B as 聊天后端
+    participant M as DeepSeek
+    U->>F: 在 A 提问
+    F->>B: message：A、R1、A 的 history
+    B-->>F: accepted：A、R1
+    B->>M: 调用 A 的独立历史快照
+    U->>F: 切换到 B 并提问
+    F->>B: message：B、R2、B 的 history
+    B->>M: 调用 B 的独立历史快照
+    M-->>B: B 的结果先返回
+    B-->>F: response：B、R2
+    F->>F: 结束 B 的等待<br/>只更新 B 的消息
+    M-->>B: A 的结果随后返回
+    B-->>F: response：A、R1
+    F->>F: 只更新 A，不写入当前 B
+    Note over U,M: 同一对话最多一个逻辑活动请求；不同对话可独立等待，仍受每连接实际调用数量上限约束。

@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-08",
+  "source": "existing local Socket.IO service at 127.0.0.1:5001",
+  "transport": "websocket",
+  "model_ready": true,
+  "checks": [
+    {"name": "live_reply", "passed": true},
+    {"name": "multi_turn_context", "passed": true},
+    {"name": "separate_conversation", "passed": true}
+  ],
+  "status": "passed",
+  "elapsed_ms": 2748,
+  "input": "Three synthetic software-test prompts; no personal medical data or credentials in output."
+}

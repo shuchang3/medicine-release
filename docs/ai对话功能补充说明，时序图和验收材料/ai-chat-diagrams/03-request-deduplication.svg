@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="1156" viewBox="0 0 870 1156" role="img" aria-labelledby="title desc">
+<title id="title">重复请求与冲突处理</title><desc id="desc">去重键包含实际连接 sid、对话 ID 和请求 ID；不保证跨连接恰好一次。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24597b"/></marker></defs>
+<rect width="870" height="1156" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, SimSun, Arial, sans-serif">
+<text x="32" y="38" font-size="25" text-anchor="start" fill="#18354a"><tspan x="32" dy="0">重复请求与冲突处理</tspan></text>
+<text x="32" y="69" font-size="15" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">去重键包含实际连接 sid、对话 ID 和请求 ID；不保证跨连接恰好一次。</tspan></text>
+<rect x="24" y="604" width="822" height="378" rx="5" fill="#f4f8fb" stroke="#92aec1"/>
+<text x="39" y="632" font-size="16" text-anchor="start" fill="#18354a"><tspan x="39" dy="0">alt / 相同载荷，原请求仍 pending</tspan></text>
+<line x1="100" y1="135" x2="100" y2="1094" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="14" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="100" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="100" dy="0">聊天前端</tspan></text>
+<line x1="360" y1="135" x2="360" y2="1094" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="274" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="360" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="360" dy="0">聊天后端</tspan></text>
+<line x1="620" y1="135" x2="620" y2="1094" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="534" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="620" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">DeepSeek</tspan></text>
+<rect x="109" y="155" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="175" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">1. 首次 message：A、R1</tspan></text>
+<line x1="100" y1="192" x2="360" y2="192" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="352.5" y="231" width="215" height="28" rx="4" fill="#ffffff"/>
+<text x="460" y="251" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">2. 登记指纹和 pending</tspan></text>
+<path d="M 360 268 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="109" y="307" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="327" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">3. accepted：A、R1</tspan></text>
+<line x1="360" y1="344" x2="100" y2="344" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="369" y="383" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="403" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">4. 原模型尝试，仅启动一次</tspan></text>
+<line x1="360" y1="420" x2="620" y2="420" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="50" y="459" width="770" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="484" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">下方按重发到达时的状态分支；省略原尝试正常完成和缓存的详细过程。</tspan></text>
+<rect x="109" y="528" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="548" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">5. 重复发送 A、R1</tspan></text>
+<line x1="100" y1="565" x2="360" y2="565" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="109" y="650" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="670" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">6. 只重发 accepted</tspan></text>
+<line x1="360" y1="687" x2="100" y2="687" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<line x1="24" y1="726" x2="846" y2="726" stroke="#92aec1" stroke-dasharray="7 5"/>
+<text x="39" y="754" font-size="16" text-anchor="start" fill="#18354a"><tspan x="39" dy="0">else / 相同载荷，原请求已有终态</tspan></text>
+<rect x="109" y="772" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="792" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">7. 只重放缓存终态</tspan></text>
+<line x1="360" y1="809" x2="100" y2="809" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<line x1="24" y1="848" x2="846" y2="848" stroke="#92aec1" stroke-dasharray="7 5"/>
+<text x="39" y="876" font-size="16" text-anchor="start" fill="#18354a"><tspan x="39" dy="0">else / 同标识，但问题或 history 改变</tspan></text>
+<rect x="109" y="894" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="230" y="914" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">8. REQUEST_CONFLICT</tspan><tspan x="230" dy="24">affects_request=false</tspan></text>
+<line x1="360" y1="955" x2="100" y2="955" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="50" y="1002" width="770" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="1027" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">上述重发分支均不再调用模型；冲突提示不得覆盖原任务。删除标记的优先级高于旧结果缓存。</tspan></text>
+<text x="32" y="1132" font-size="14" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">实线：请求 / 操作   虚线：返回 / 通知   聊天后端合并事件入口、协议服务与模型适配层</tspan></text>
+</g></svg>

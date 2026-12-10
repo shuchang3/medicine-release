@@ -1,13 +1,20 @@
 /* 现代化AI聊天界面样式 */
 .ai-chat-modern {
+  --chat-accent: #82c4f4;
+  --chat-muted: #b6c8df;
+  --chat-warning: #ffdb98;
   display: flex;
-  height: 100vh;
+  position: relative;
+  height: calc(100vh - 160px);
+  height: calc(100dvh - 160px);
+  min-height: 360px;
   background: #051231;
   overflow: hidden;
 }
 
 /* 左侧对话列表 */
 .sidebar-conversations {
+  flex-shrink: 0;
   width: 280px;
   background: rgba(10, 25, 47, 0.95);
   border-right: 1px solid rgba(82, 162, 228, 0.3);
@@ -158,6 +165,7 @@
 
 /* 主聊天区域 */
 .main-chat-area {
+  min-width: 0;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -243,6 +251,7 @@
 
 /* 聊天内容区域 */
 .chat-content {
+  min-height: 0;
   flex: 1;
   overflow-y: auto;
   background: rgba(5, 18, 49, 0.5);
@@ -331,6 +340,7 @@
 
 /* 消息容器 */
 .messages-container {
+  box-sizing: border-box;
   padding: 20px;
   max-width: 1000px;
   margin: 0 auto;
@@ -400,6 +410,7 @@
 }
 
 .message-content {
+  overflow-wrap: anywhere;
   background: rgba(10, 25, 47, 0.8);
   border: 1px solid rgba(82, 162, 228, 0.2);
   border-radius: 10px;
@@ -648,5 +659,97 @@
 @media (max-width: 480px) {
   .prompt-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Protocol feedback and recovery controls use the existing dark palette. */
+.sidebar-heading, .header-actions, .waiting-actions, .message-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sidebar-heading { justify-content: space-between; margin-bottom: 12px; }
+.sidebar-heading h3 { margin: 0; }
+.sidebar-backdrop { display: none; }
+.header-info { min-width: 0; }
+.header-info h2 { overflow-wrap: anywhere; }
+.header-actions { flex-wrap: wrap; justify-content: flex-end; }
+.chat-secondary {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgba(130, 196, 244, 0.5);
+  border-radius: 6px;
+  background: rgba(82, 162, 228, 0.1);
+  color: var(--chat-accent);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.chat-secondary:hover:not(:disabled) { background: rgba(82, 162, 228, 0.22); }
+.chat-secondary:active:not(:disabled) { background: rgba(82, 162, 228, 0.32); }
+.chat-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+.ai-chat-modern button:focus-visible, .conversation-item:focus-visible {
+  outline: 2px solid var(--chat-accent);
+  outline-offset: 3px;
+}
+.conv-actions { opacity: 1; }
+.action-btn { min-width: 44px; min-height: 44px; }
+.conv-pending { color: var(--chat-warning); }
+.chat-banner {
+  padding: 10px 20px;
+  color: var(--chat-warning);
+  background: rgba(55, 40, 18, 0.9);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.chat-notice { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.chat-notice .chat-secondary { flex-shrink: 0; }
+.message-feedback { color: var(--chat-warning); font-size: 14px; line-height: 1.6; margin-top: 8px; }
+.message-feedback p { margin: 0 0 8px; }
+.message-actions, .waiting-actions { flex-wrap: wrap; }
+.waiting-actions { color: var(--chat-muted); font-size: 14px; }
+.input-tips, .message-time, .conv-time, .header-subtitle { color: var(--chat-muted); }
+.input-too-long { color: var(--chat-warning); }
+.message-body { min-width: 0; }
+.chat-input { box-sizing: border-box; min-width: 0; font-size: 16px; }
+.chat-input-area { padding-bottom: max(15px, env(safe-area-inset-bottom)); }
+.prompt-card { font: inherit; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 768px) {
+  .sidebar-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 90;
+    border: 0;
+    background: rgba(0, 0, 0, 0.5);
+  }
+  .chat-header { padding: 12px; gap: 10px; flex-wrap: wrap; }
+  .header-info { flex: 1; }
+  .header-info h2 { font-size: 18px; }
+  .header-actions { width: 100%; justify-content: space-between; }
+  .messages-container { padding: 16px 12px; }
+  .message-row { gap: 8px; }
+  .message-body { max-width: calc(100% - 48px); }
+  .chat-input-area { padding: 12px; }
+  .chat-banner { padding: 10px 12px; }
+  .welcome-screen { padding: 24px 12px; }
+  .welcome-icon { width: 72px; height: 72px; margin-bottom: 16px; }
+  .welcome-screen h3 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-chat-modern *, .ai-chat-modern *::before, .ai-chat-modern *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

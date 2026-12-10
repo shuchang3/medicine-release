@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1130" height="1493" viewBox="0 0 1130 1493" role="img" aria-labelledby="title desc">
+<title id="title">调用失败与用户手动重试</title><desc id="desc">重试复用问题行，使用新的模型请求 ID；失败问题不进入历史。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24597b"/></marker></defs>
+<rect width="1130" height="1493" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, SimSun, Arial, sans-serif">
+<text x="32" y="38" font-size="25" text-anchor="start" fill="#18354a"><tspan x="32" dy="0">调用失败与用户手动重试</tspan></text>
+<text x="32" y="69" font-size="15" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">重试复用问题行，使用新的模型请求 ID；失败问题不进入历史。</tspan></text>
+<line x1="100" y1="135" x2="100" y2="1431" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="14" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="100" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="100" dy="0">用户</tspan></text>
+<line x1="360" y1="135" x2="360" y2="1431" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="274" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="360" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="360" dy="0">聊天前端</tspan></text>
+<line x1="620" y1="135" x2="620" y2="1431" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="534" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="620" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">聊天后端</tspan></text>
+<line x1="880" y1="135" x2="880" y2="1431" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="794" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="880" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="880" dy="0">DeepSeek</tspan></text>
+<rect x="369" y="155" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="490" y="175" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">1. message：A、R1、问题与</tspan><tspan x="490" dy="24">历史</tspan></text>
+<line x1="360" y1="216" x2="620" y2="216" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="243" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="263" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">2. accepted：A、R1</tspan></text>
+<line x1="620" y1="280" x2="360" y2="280" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="629" y="319" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="750" y="339" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="750" dy="0">3. 调用模型</tspan></text>
+<line x1="620" y1="356" x2="880" y2="356" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="629" y="395" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="750" y="415" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="750" dy="0">4. 网络或限流等可重试失败</tspan></text>
+<line x1="880" y1="432" x2="620" y2="432" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="369" y="471" width="242" height="76" rx="4" fill="#ffffff"/>
+<text x="490" y="491" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">5. error：A、R1</tspan><tspan x="490" dy="24">retryable=true，</tspan><tspan x="490" dy="24">affects_request=true</tspan></text>
+<line x1="620" y1="556" x2="360" y2="556" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="109" y="583" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="230" y="603" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">6. 结束加载，展示重试与放</tspan><tspan x="230" dy="24">弃</tspan></text>
+<line x1="360" y1="644" x2="100" y2="644" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="109" y="671" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="691" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">7. 点击重试</tspan></text>
+<line x1="100" y1="708" x2="360" y2="708" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="352.5" y="747" width="215" height="76" rx="4" fill="#ffffff"/>
+<text x="460" y="767" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">8. 复用原问题行，生成</tspan><tspan x="460" dy="24">R2</tspan><tspan x="460" dy="24">只取此前成功完整问答</tspan></text>
+<path d="M 360 832 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="859" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="490" y="879" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">9. message：A、R2、原问题</tspan><tspan x="490" dy="24">与历史</tspan></text>
+<line x1="360" y1="920" x2="620" y2="920" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="947" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="967" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">10. accepted：A、R2</tspan></text>
+<line x1="620" y1="984" x2="360" y2="984" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="629" y="1023" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="750" y="1043" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="750" dy="0">11. 一次新的模型尝试</tspan></text>
+<line x1="620" y1="1060" x2="880" y2="1060" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="629" y="1099" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="750" y="1119" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="750" dy="0">12. 有效文本</tspan></text>
+<line x1="880" y1="1136" x2="620" y2="1136" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="369" y="1175" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="1195" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">13. 成功结果：A、R2</tspan></text>
+<line x1="620" y1="1212" x2="360" y2="1212" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="109" y="1251" width="242" height="52" rx="4" fill="#ffffff"/>
+<text x="230" y="1271" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">14. 原问题行变为成功</tspan><tspan x="230" dy="24">只追加一条助手回复</tspan></text>
+<line x1="360" y1="1312" x2="100" y2="1312" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="50" y="1339" width="1030" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="1364" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">凭证等不可重试错误不显示可用重试操作；用户可放弃。若是本地超时，先走取消确认，再进入本图的 R2。</tspan></text>
+<text x="32" y="1469" font-size="14" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">实线：请求 / 操作   虚线：返回 / 通知   聊天后端合并事件入口、协议服务与模型适配层</tspan></text>
+</g></svg>

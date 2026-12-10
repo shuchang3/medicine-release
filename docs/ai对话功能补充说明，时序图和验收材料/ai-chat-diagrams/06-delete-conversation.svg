@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="1189" viewBox="0 0 1390 1189" role="img" aria-labelledby="title desc">
+<title id="title">等待中删除对话</title><desc id="desc">本地立即删除，服务端保留删除标记；旧结果不能恢复对话。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24597b"/></marker></defs>
+<rect width="1390" height="1189" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, SimSun, Arial, sans-serif">
+<text x="32" y="38" font-size="25" text-anchor="start" fill="#18354a"><tspan x="32" dy="0">等待中删除对话</tspan></text>
+<text x="32" y="69" font-size="15" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">本地立即删除，服务端保留删除标记；旧结果不能恢复对话。</tspan></text>
+<line x1="100" y1="135" x2="100" y2="1127" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="14" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="100" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="100" dy="0">用户</tspan></text>
+<line x1="360" y1="135" x2="360" y2="1127" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="274" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="360" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="360" dy="0">聊天前端</tspan></text>
+<line x1="620" y1="135" x2="620" y2="1127" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="534" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="620" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">浏览器历史</tspan></text>
+<line x1="880" y1="135" x2="880" y2="1127" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="794" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="880" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="880" dy="0">聊天后端</tspan></text>
+<line x1="1140" y1="135" x2="1140" y2="1127" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="1054" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="1140" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="1140" dy="0">DeepSeek</tspan></text>
+<rect x="390" y="155" width="460" height="28" rx="4" fill="#ffffff"/>
+<text x="620" y="175" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">1. A、R1 已受理</tspan></text>
+<line x1="360" y1="192" x2="880" y2="192" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="889" y="231" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="1010" y="251" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="1010" dy="0">2. A 的模型调用仍在运行</tspan></text>
+<line x1="880" y1="268" x2="1140" y2="268" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="109" y="307" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="327" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">3. 确认删除 A</tspan></text>
+<line x1="100" y1="344" x2="360" y2="344" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="352.5" y="383" width="215" height="76" rx="4" fill="#ffffff"/>
+<text x="460" y="403" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">4. 清理 A 的等待与定时</tspan><tspan x="460" dy="24">器</tspan><tspan x="460" dy="24">移除页面中的 A</tspan></text>
+<path d="M 360 468 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="495" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="515" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">5. 移除 A 的浏览器记录</tspan></text>
+<line x1="360" y1="532" x2="620" y2="532" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="390" y="571" width="460" height="52" rx="4" fill="#ffffff"/>
+<text x="620" y="591" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">6. delete_conversation：A、D1</tspan><tspan x="620" dy="24">D1 是新的删除请求 ID</tspan></text>
+<line x1="360" y1="632" x2="880" y2="632" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="872.5" y="659" width="215" height="76" rx="4" fill="#ffffff"/>
+<text x="980" y="679" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="980" dy="0">7. 标记 A 已删除</tspan><tspan x="980" dy="24">使活动任务失效，清理结果</tspan><tspan x="980" dy="24">缓存</tspan></text>
+<path d="M 880 744 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="390" y="771" width="460" height="28" rx="4" fill="#ffffff"/>
+<text x="620" y="791" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">8. deleted：A、D1</tspan></text>
+<line x1="880" y1="808" x2="360" y2="808" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="889" y="847" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="1010" y="867" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="1010" dy="0">9. 旧调用迟到结果</tspan></text>
+<line x1="1140" y1="884" x2="880" y2="884" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="872.5" y="923" width="215" height="76" rx="4" fill="#ffffff"/>
+<text x="980" y="943" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="980" dy="0">10. 不发送为成功，不重</tspan><tspan x="980" dy="24">建 A</tspan><tspan x="980" dy="24">实际退出后释放额度</tspan></text>
+<path d="M 880 1008 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="50" y="1035" width="1290" height="53" rx="6" fill="#fff7dc" stroke="#d4bc70"/>
+<text x="66" y="1060" font-size="16" text-anchor="start" fill="#665224"><tspan x="66" dy="0">前端即使收到更早已发出的结果，也因 A 已不存在而忽略。离线删除仅处理本地，无须向新连接补删。</tspan></text>
+<text x="32" y="1165" font-size="14" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">实线：请求 / 操作   虚线：返回 / 通知   聊天后端合并事件入口、协议服务与模型适配层</tspan></text>
+</g></svg>

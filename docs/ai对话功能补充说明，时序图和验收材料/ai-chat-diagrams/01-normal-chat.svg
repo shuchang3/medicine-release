@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1390" height="1460" viewBox="0 0 1390 1460" role="img" aria-labelledby="title desc">
+<title id="title">正常问答与历史快照</title><desc id="desc">一次模型尝试的受理、调用和回复归属；accepted 不代表回答完成。</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24597b"/></marker></defs>
+<rect width="1390" height="1460" fill="#ffffff"/>
+<g font-family="Microsoft YaHei, SimSun, Arial, sans-serif">
+<text x="32" y="38" font-size="25" text-anchor="start" fill="#18354a"><tspan x="32" dy="0">正常问答与历史快照</tspan></text>
+<text x="32" y="69" font-size="15" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">一次模型尝试的受理、调用和回复归属；accepted 不代表回答完成。</tspan></text>
+<line x1="100" y1="135" x2="100" y2="1398" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="14" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="100" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="100" dy="0">用户</tspan></text>
+<line x1="360" y1="135" x2="360" y2="1398" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="274" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="360" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="360" dy="0">聊天前端</tspan></text>
+<line x1="620" y1="135" x2="620" y2="1398" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="534" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="620" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">浏览器历史</tspan></text>
+<line x1="880" y1="135" x2="880" y2="1398" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="794" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="880" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="880" dy="0">聊天后端</tspan></text>
+<line x1="1140" y1="135" x2="1140" y2="1398" stroke="#b5c6d1" stroke-dasharray="5 6"/>
+<rect x="1054" y="94" width="172" height="42" rx="6" fill="#e7f1f9" stroke="#5d8aa8"/>
+<text x="1140" y="121" font-size="18" text-anchor="middle" fill="#18354a"><tspan x="1140" dy="0">DeepSeek</tspan></text>
+<rect x="109" y="155" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="175" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">1. 输入问题并发送</tspan></text>
+<line x1="100" y1="192" x2="360" y2="192" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="231" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="251" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">2. 读取本对话已完成问答</tspan></text>
+<line x1="360" y1="268" x2="620" y2="268" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="307" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="327" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">3. 已完成历史快照</tspan></text>
+<line x1="620" y1="344" x2="360" y2="344" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="352.5" y="383" width="215" height="52" rx="4" fill="#ffffff"/>
+<text x="460" y="403" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">4. 生成新 request_id</tspan><tspan x="460" dy="24">登记原对话和等待状态</tspan></text>
+<path d="M 360 444 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="390" y="471" width="460" height="52" rx="4" fill="#ffffff"/>
+<text x="620" y="491" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">5. message：版本、两个 ID</tspan><tspan x="620" dy="24">content 与 history 对象</tspan></text>
+<line x1="360" y1="532" x2="880" y2="532" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="872.5" y="559" width="215" height="76" rx="4" fill="#ffffff"/>
+<text x="980" y="579" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="980" dy="0">6. 校验载荷、额度与重复</tspan><tspan x="980" dy="24">请求</tspan><tspan x="980" dy="24">登记 pending</tspan></text>
+<path d="M 880 644 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="390" y="671" width="460" height="28" rx="4" fill="#ffffff"/>
+<text x="620" y="691" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">7. response：accepted + 两个 ID</tspan></text>
+<line x1="880" y1="708" x2="360" y2="708" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="889" y="747" width="242" height="76" rx="4" fill="#ffffff"/>
+<text x="1010" y="767" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="1010" dy="0">8. 系统提示 + history +</tspan><tspan x="1010" dy="24">当前问题</tspan><tspan x="1010" dy="24">整段回复请求，剩余截止时间</tspan></text>
+<line x1="880" y1="832" x2="1140" y2="832" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="889" y="859" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="1010" y="879" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="1010" dy="0">9. 返回有效文本</tspan></text>
+<line x1="1140" y1="896" x2="880" y2="896" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="872.5" y="935" width="215" height="52" rx="4" fill="#ffffff"/>
+<text x="980" y="955" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="980" dy="0">10. 原子确认仍 pending</tspan><tspan x="980" dy="24">缓存成功终态</tspan></text>
+<path d="M 880 996 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="390" y="1023" width="460" height="52" rx="4" fill="#ffffff"/>
+<text x="620" y="1043" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="620" dy="0">11. response：response</tspan><tspan x="620" dy="24">content + 原对话与请求 ID</tspan></text>
+<line x1="880" y1="1084" x2="360" y2="1084" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<rect x="352.5" y="1111" width="215" height="76" rx="4" fill="#ffffff"/>
+<text x="460" y="1131" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="460" dy="0">12. 校验连接代次和原请</tspan><tspan x="460" dy="24">求</tspan><tspan x="460" dy="24">结束等待，只落入一次</tspan></text>
+<path d="M 360 1196 h 145 v 16 h -145" fill="none" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="369" y="1223" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="490" y="1243" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="490" dy="0">13. 保存成功的完整问答对</tspan></text>
+<line x1="360" y1="1260" x2="620" y2="1260" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="109" y="1299" width="242" height="28" rx="4" fill="#ffffff"/>
+<text x="230" y="1319" font-size="17" text-anchor="middle" fill="#18354a"><tspan x="230" dy="0">14. 在原对话显示回答</tspan></text>
+<line x1="360" y1="1336" x2="100" y2="1336" stroke="#24597b" stroke-width="1.8" marker-end="url(#arrow)" stroke-dasharray="7 5"/>
+<text x="32" y="1436" font-size="14" text-anchor="start" fill="#526b7b"><tspan x="32" dy="0">实线：请求 / 操作   虚线：返回 / 通知   聊天后端合并事件入口、协议服务与模型适配层</tspan></text>
+</g></svg>
