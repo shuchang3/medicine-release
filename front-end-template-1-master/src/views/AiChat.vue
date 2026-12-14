@@ -66,7 +66,7 @@
         </button>
         <div class="header-info">
           <h2>{{ currentConversation ? currentConversation.title : 'AI医疗助手' }}</h2>
-          <span class="header-subtitle">基于DeepSeek的智能医疗咨询服务</span>
+          <span class="header-subtitle">基于DeepSeek与RAG知识库的医学知识问答</span>
         </div>
         <div class="header-actions">
           <span role="status" :class="['connection-status', wsConnected ? 'connected' : 'disconnected']">
@@ -91,26 +91,26 @@
             <img src="../assets/doctor-avatar.svg" alt="AI助手" @error="handleImageError">
           </div>
           <h3>您好，我是AI医疗助手</h3>
-          <p>我可以为您提供医疗健康咨询、症状分析、用药指导等服务</p>
+          <p>我可以依据公开医学知识库提供参考回答，不用于临床诊断或处方。</p>
           
           <div class="quick-prompts">
             <h4>快速开始</h4>
             <div class="prompt-grid">
-              <button class="prompt-card" @click="quickStart('最近感冒了，该如何治疗？')">
+              <button class="prompt-card" @click="quickStart('普通感冒一般会有哪些症状？')">
                 <span class="prompt-icon">🤧</span>
-                <span>感冒治疗</span>
+                <span>感冒症状</span>
               </button>
-              <button class="prompt-card" @click="quickStart('高血压患者日常饮食注意事项')">
+              <button class="prompt-card" @click="quickStart('如果身体没有不舒服，是不是就说明没有高血压？')">
                 <span class="prompt-icon">🩺</span>
-                <span>高血压饮食</span>
+                <span>高血压知识</span>
               </button>
-              <button class="prompt-card" @click="quickStart('如何看懂体检报告？')">
+              <button class="prompt-card" @click="quickStart('抑郁症的核心情绪表现有哪些？')">
                 <span class="prompt-icon">📋</span>
-                <span>体检报告解读</span>
+                <span>抑郁症知识</span>
               </button>
-              <button class="prompt-card" @click="quickStart('儿童发烧应急处理方法')">
-                <span class="prompt-icon">👶</span>
-                <span>儿童发烧</span>
+              <button class="prompt-card" @click="quickStart('普通感冒有哪些常见症状？')">
+                <span class="prompt-icon">📚</span>
+                <span>感冒知识</span>
               </button>
             </div>
           </div>
@@ -130,6 +130,7 @@
                   <span class="message-time">{{ messageTime(message) }}</span>
                 </div>
                 <div class="message-content" v-html="formatMessage(message.content)"></div>
+                <RagEvidence v-if="message.role === 'assistant'" :message="message" />
                 <div v-if="message.role === 'user' && message.error" class="message-feedback" role="status">
                   <p>{{ message.error }}</p>
                   <div v-if="isUnfinished(message)" class="message-actions">
@@ -158,7 +159,7 @@
                   <span></span>
                   <span></span>
                 </div>
-                <div class="waiting-actions" role="status"><span>正在等待回复…</span><button class="chat-secondary" @click="cancelCurrent">取消等待</button></div>
+                <div class="waiting-actions" role="status"><span>{{ currentProgress }}</span><button class="chat-secondary" @click="cancelCurrent">取消等待</button></div>
               </div>
             </div>
           </div>
@@ -167,6 +168,10 @@
 
       <!-- 输入区域 -->
       <div class="chat-input-area">
+        <label class="rag-public-confirm">
+          <input type="checkbox" v-model="publicOnly" @change="handlePublicOnlyChange">
+          确认仅使用公开医学知识或模拟数据，不输入真实患者隐私（本机保留对话记录）。
+        </label>
         <div class="input-container">
           <label class="visually-hidden" for="ai-question">输入医疗健康问题</label>
           <textarea 
@@ -177,7 +182,7 @@
             class="chat-input"
             :disabled="isLoading || awaitingConfirmation"
             aria-describedby="ai-input-help"
-            :aria-invalid="String(inputLength > 4000)"
+            :aria-invalid="String(inputLength > 1000)"
             rows="2"
             ref="chatInput"
           ></textarea>
@@ -194,7 +199,7 @@
           <span v-if="awaitingConfirmation">正在确认旧请求已结束；若长时间无响应，请重新连接。</span>
           <span v-else-if="hasUnresolved">请先重试或放弃未完成的问题，再发送新问题。</span>
           <span v-else>Shift + Enter 换行 | Enter 发送</span>
-          <span :class="{ 'input-too-long': inputLength > 4000 }"> · {{ inputLength }}/4000</span>
+          <span :class="{ 'input-too-long': inputLength > 1000 }"> · {{ inputLength }}/1000</span>
         </div>
       </div>
     </div>
@@ -205,12 +210,14 @@
 import io from 'socket.io-client';
 import { ChatClient, emptyChatState, FAILED_STATES, codepoints } from '../utils/aiChatClient';
 import { formatChatMessage } from '../utils/aiChatMarkdown';
+import RagEvidence from '../components/RagEvidence.vue';
 
 export default {
   name: 'AiChat',
+  components: { RagEvidence },
   data() {
     return {
-      chatState: emptyChatState(), drafts: {}, editingId: null, editingTitle: '',
+      publicOnly: false, chatState: emptyChatState(), drafts: {}, editingId: null, editingTitle: '',
       sidebarVisible: typeof window === 'undefined' || window.innerWidth > 768
     };
   },
@@ -224,6 +231,10 @@ export default {
       set(value) { if (this.currentConversationId) this.$set(this.drafts, this.currentConversationId, value); }
     },
     inputLength() { return codepoints(this.inputMessage); },
+    currentProgress() {
+      const pending = this.currentMessages.find(m => m.role === 'user' && m.status === 'pending');
+      return pending && pending.progress ? pending.progress : '正在等待回复…';
+    },
     isLoading() { return this.currentMessages.some(m => m.role === 'user' && m.status === 'pending'); },
     awaitingConfirmation() { return this.currentMessages.some(m => m.role === 'user' && !m.backendSettled && m.status !== 'pending'); },
     hasUnresolved() { return this.currentMessages.some(m => this.isUnfinished(m)); },
@@ -233,13 +244,15 @@ export default {
       return ['connecting', 'handshaking'].includes(this.chatState.connectionStatus) ? '连接中…' : '未连接';
     },
     canSend() {
-      return this.wsConnected && this.chatState.modelReady && !!this.inputMessage.trim()
-        && this.inputLength <= 4000 && !this.isLoading && !this.awaitingConfirmation && !this.hasUnresolved;
+      return this.publicOnly && this.wsConnected && this.chatState.modelReady && !!this.inputMessage.trim()
+        && this.inputLength <= 1000 && !this.isLoading && !this.awaitingConfirmation && !this.hasUnresolved;
     }
   },
   mounted() {
     this._chatClient = new ChatClient({
-      socketFactory: () => io(`${window.location.protocol}//${window.location.hostname}:5001/ws/chat`, {
+      ragMode: true,
+      socketFactory: () => io(`${window.location.protocol}//${window.location.hostname}:5001/ws/rag`, {
+        auth: { public_only: this.publicOnly },
         autoConnect: false, forceNew: true, path: '/socket.io/',
         transports: ['websocket', 'polling'], reconnectionAttempts: 5, timeout: 15000, retries: 0
       }),
@@ -254,7 +267,6 @@ export default {
         if (scroll) this.$nextTick(() => this.scrollToBottom());
       }
     });
-    this._chatClient.connect();
     window.addEventListener('pagehide', this.handlePageHide);
     window.addEventListener('pageshow', this.handlePageShow);
   },
@@ -296,7 +308,17 @@ export default {
     },
     cancelEdit() { this.editingId = null; this.editingTitle = ''; },
     toggleSidebar() { this.sidebarVisible = !this.sidebarVisible; },
-    reconnect() { this._chatClient.connect(); },
+    reconnect() {
+      if (!this.publicOnly) {
+        this._chatClient.pause('请先勾选公开数据确认框。');
+        return;
+      }
+      this._chatClient.connect();
+    },
+    handlePublicOnlyChange() {
+      if (this.publicOnly) this.reconnect();
+      else this._chatClient.pause('已撤销确认，连接已暂停。');
+    },
     dismissNotice() { this._chatClient.dismissNotice(); },
     sendMessage() {
       if (!this.canSend) return;
@@ -308,10 +330,10 @@ export default {
       if (event.key !== 'Enter' || event.shiftKey || event.isComposing || event.keyCode === 229) return;
       event.preventDefault(); this.sendMessage();
     },
-    retryMessage(message) { this._chatClient.retry(this.currentConversationId, message.id); },
+    retryMessage(message) { if (this.publicOnly) this._chatClient.retry(this.currentConversationId, message.id); },
     abandonMessage(message) { this._chatClient.abandon(this.currentConversationId, message.id); this.focusInput(); },
     cancelCurrent() { this._chatClient.cancel(this.currentConversationId); },
-    canRetry(message) { return message.retryable && this.wsConnected && this.chatState.modelReady && !this.isLoading; },
+    canRetry(message) { return this.publicOnly && message.retryable && this.wsConnected && this.chatState.modelReady && !this.isLoading; },
     isUnfinished(message) { return message.role === 'user' && FAILED_STATES.includes(message.status); },
     conversationPending(conversation) { return conversation.messages.some(m => m.role === 'user' && m.status === 'pending'); },
     formatMessage: formatChatMessage,
@@ -331,7 +353,7 @@ export default {
     },
     focusInput() { this.$nextTick(() => { if (this.$refs.chatInput) this.$refs.chatInput.focus(); }); },
     handlePageHide() { this._chatClient.pause(); },
-    handlePageShow(event) { if (event.persisted) this._chatClient.connect(); },
+    handlePageShow(event) { if (event.persisted && this.publicOnly) this.reconnect(); },
     handleImageError(event) {
       event.target.onerror = null;
       event.target.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><circle cx="20" cy="20" r="20" fill="#2c5aa0"/><text x="20" y="26" text-anchor="middle" fill="white" font-size="18">医</text></svg>');
@@ -342,4 +364,10 @@ export default {
 
 <style scoped>
 @import './AiChatModern.css';
+.rag-public-confirm {
+  display: flex; align-items: flex-start; gap: 7px;
+  max-width: 1000px; margin: 0 auto 8px;
+  font-size: 12px; color: #b6c8df; line-height: 1.6;
+}
+.rag-public-confirm input { margin-top: 4px; accent-color: #52a2e4; }
 </style>

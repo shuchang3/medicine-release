@@ -2,6 +2,9 @@
 export const PROTOCOL_VERSION = 1;
 export const STORAGE_KEY = 'ai_chat_conversations';
 export const CURRENT_KEY = 'ai_chat_current_id';
+export const RAG_STORAGE_KEY = 'ai_rag_conversations_v1';
+export const RAG_CURRENT_KEY = 'ai_rag_current_id_v1';
+export const RAG_INPUT_LIMIT = 1000;
 export const FAILED_STATES = ['failed', 'timed_out', 'interrupted', 'cancelled'];
 // Unlike $, this end assertion also rejects a final newline.
 const ID = /^[A-Za-z0-9_-]{1,80}(?![\s\S])/;
@@ -12,6 +15,30 @@ export const codepoints = value => Array.from(value).length;
 const validId = value => typeof value === 'string' && ID.test(value);
 const text = value => typeof value === 'string' && value.trim().length > 0;
 const nowISO = now => new Date(now()).toISOString();
+
+// Only copy fields used by the evidence UI. Vue renders them as text.
+function ragFields(data) {
+  const citations = Array.isArray(data.citations) ? data.citations.slice(0, 5)
+    .filter(c => c && typeof c.citation_id === 'string' && /^S[1-9][0-9]*$/.test(c.citation_id)
+      && typeof c.doc_id === 'string' && typeof c.text === 'string'
+      && typeof c.source_ref === 'string')
+    .map(c => ({ citation_id: c.citation_id, doc_id: c.doc_id,
+      text: c.text, source_ref: c.source_ref,
+      chunk_id: typeof c.chunk_id === 'string' ? c.chunk_id : '' })) : [];
+  return {
+    citations,
+    ragStatus: typeof data.rag_status === 'string' ? data.rag_status : '',
+    disclaimer: typeof data.disclaimer === 'string' ? data.disclaimer : '',
+    retrievalSeconds: Number.isFinite(data.retrieval_seconds) ? data.retrieval_seconds : null,
+    totalSeconds: Number.isFinite(data.total_seconds) ? data.total_seconds : null
+  };
+}
+
+function storedRagFields(data) {
+  return ragFields({ citations: data.citations, rag_status: data.ragStatus,
+    disclaimer: data.disclaimer, retrieval_seconds: data.retrievalSeconds,
+    total_seconds: data.totalSeconds });
+}
 
 export function emptyChatState() {
   return { conversations: [], currentConversationId: null, connectionStatus: 'disconnected',
@@ -78,7 +105,10 @@ function defaultId(prefix) {
 export class ChatClient {
   constructor({ socketFactory, storage = browserStorage(), onChange = () => {},
     now = Date.now, makeId = defaultId, setTimer = (callback, delay) => setTimeout(callback, delay),
-    clearTimer = timer => clearTimeout(timer) } = {}) {
+    clearTimer = timer => clearTimeout(timer), ragMode = false } = {}) {
+    this.ragMode = ragMode;
+    this.storageKey = ragMode ? RAG_STORAGE_KEY : STORAGE_KEY;
+    this.currentKey = ragMode ? RAG_CURRENT_KEY : CURRENT_KEY;
     this.socketFactory = socketFactory;
     this.storage = storage;
     this.onChange = onChange;
@@ -114,7 +144,9 @@ export class ChatClient {
 
   snapshot() {
     return { ...this.state, conversations: this.state.conversations.map(c =>
-      ({ ...c, messages: c.messages.map(m => ({ ...m })) })) };
+      ({ ...c, messages: c.messages.map(m => ({ ...m,
+        ...(Array.isArray(m.citations) ? { citations: m.citations.map(item => ({ ...item })) } : {})
+      })) })) };
   }
 
   _notice(message, type = 'warning') {
@@ -128,9 +160,9 @@ export class ChatClient {
     if (persist && this.storage && !this.persistBlocked) {
       try {
         for (const c of this.state.conversations) c.messages = trimMessages(c.messages);
-        this.storage.setItem(STORAGE_KEY, JSON.stringify({ storage_version: 1,
+        this.storage.setItem(this.storageKey, JSON.stringify({ storage_version: 1,
           protocol_version: 1, conversations: this.state.conversations }));
-        this.storage.setItem(CURRENT_KEY, this.state.currentConversationId || '');
+        this.storage.setItem(this.currentKey, this.state.currentConversationId || '');
       } catch (_) { this._notice('历史记录未能保存，本次变更仅保留在当前页面。'); }
     } else if (persist && !this.storage) {
       this._notice('浏览器存储不可用，本次对话仅保留在当前页面。');
@@ -141,7 +173,7 @@ export class ChatClient {
   _load() {
     if (!this.storage) return;
     try {
-      const saved = this.storage.getItem(STORAGE_KEY);
+      const saved = this.storage.getItem(this.storageKey);
       if (!saved) return;
       const parsed = JSON.parse(saved);
       const legacy = Array.isArray(parsed);
@@ -194,6 +226,9 @@ export class ChatClient {
               m.status = 'succeeded'; m.replyTo = user.id; m.requestId = requestId;
             } else { m.status = 'orphaned'; m.replyTo = null; }
           }
+          if (this.ragMode && m.role === 'assistant' && m.status === 'succeeded') {
+            Object.assign(m, storedRagFields(original));
+          }
           c.messages.push(m);
         }
         // A successful user turn without its matching answer is not context.
@@ -211,7 +246,7 @@ export class ChatClient {
         c.messages = trimMessages(c.messages);
         this.state.conversations.push(c);
       }
-      const current = this.storage.getItem(CURRENT_KEY);
+      const current = this.storage.getItem(this.currentKey);
       this.state.currentConversationId = this.conversation(current) ? current
         : (this.state.conversations[0] || {}).id || null;
       if (skipped) this._notice('部分历史记录格式不完整，已跳过无效内容。');
@@ -294,6 +329,15 @@ export class ChatClient {
     return c ? c.messages.find(m => m.role === 'user' && FAILED_STATES.includes(m.status)) : null;
   }
 
+  _history(messages, content, beforeId = null) {
+    if (!this.ragMode) return buildHistory(messages, content, beforeId);
+    if (!text(content) || codepoints(content.trim()) > RAG_INPUT_LIMIT) {
+      throw new Error('问题不能为空，且不能超过 1000 个字符。');
+    }
+    // Single-turn M4: history is retained for display, never sent to RAG.
+    return [];
+  }
+
   send(id, content) {
     this._expire();
     const c = this.conversation(id);
@@ -303,7 +347,7 @@ export class ChatClient {
     }
     if (!this._canStart(c)) return false;
     let history;
-    try { history = buildHistory(c.messages, content); }
+    try { history = this._history(c.messages, content); }
     catch (error) { this._notice(error.message); this._publish(false); return false; }
     if (this.unresolved(id)) {
       this._notice('请先重试或放弃未完成的问题，再发送新问题。'); this._publish(false); return false;
@@ -333,6 +377,7 @@ export class ChatClient {
     const requestId = this._id('req');
     m.requestId = requestId; m.status = 'pending'; m.error = ''; m.retryable = true;
     m.backendSettled = false; m.confirmationFailed = false;
+    if (this.ragMode) m.progress = '正在等待服务接收…';
     c.updatedAt = nowISO(this.now);
     const r = { requestId, conversationId: c.id, messageId: m.id, epoch: this.epoch,
       status: 'pending', settled: false, timer: null, settleTimer: null, retryRequested: false };
@@ -360,7 +405,7 @@ export class ChatClient {
       this._requestCancellation(r); this._publish(); return true;
     }
     if (!this._canStart(c)) return false;
-    try { return this._startAttempt(c, m, buildHistory(c.messages, m.content, m.id)); }
+    try { return this._startAttempt(c, m, this._history(c.messages, m.content, m.id)); }
     catch (error) { this._notice(error.message); this._publish(false); return false; }
   }
 
@@ -428,7 +473,8 @@ export class ChatClient {
     if (!data || data.protocol_version !== 1) {
       this._notice('收到不兼容的服务端响应，请检查前后端版本。'); this._publish(false); return;
     }
-    if (!['accepted', 'deleted', ...TERMINALS].includes(data.type)) return;
+    if (!['accepted', 'deleted', 'progress', ...TERMINALS].includes(data.type)) return;
+    if (data.type === 'progress' && !this.ragMode) return;
     if (data.type === 'error' && (typeof data.affects_request !== 'boolean'
         || typeof data.retryable !== 'boolean' || typeof data.code !== 'string')) return;
     const deletion = this.deletions.get(data.request_id);
@@ -448,7 +494,14 @@ export class ChatClient {
     if (data.type === 'error' && !data.affects_request) {
       this._notice(data.message || '请求状态异常，请检查连接。'); this._publish(false); return;
     }
-    if (data.type === 'accepted') return;
+    if (data.type === 'accepted' || data.type === 'progress') {
+      if (this.ragMode && r.status === 'pending' && !r.settled) {
+        m.progress = data.type === 'accepted' ? '请求已接收…' :
+          (typeof data.message === 'string' ? data.message.slice(0, 200) : '正在处理…');
+        this._publish(false);
+      }
+      return;
+    }
     if (!TERMINALS.includes(data.type)) return;
     if (data.type === 'response' && !text(data.content)) {
       this._notice('服务端返回了空回答，请取消等待后重试。'); this._publish(false); return;
@@ -461,7 +514,8 @@ export class ChatClient {
         c.messages.splice(c.messages.indexOf(m) + 1, 0, { id: this._id('msg'), role: 'assistant', content: data.content,
           createdAt: data.timestamp || nowISO(this.now), time: '', requestId: r.requestId,
           replyTo: m.id, status: 'succeeded', error: '', retryable: false,
-          backendSettled: true, confirmationFailed: false });
+          backendSettled: true, confirmationFailed: false,
+           ...(this.ragMode ? ragFields(data) : {}) });
       } else {
         m.status = data.type === 'cancelled' ? 'cancelled' : 'failed';
         m.error = data.message || '请求已取消，可重试或放弃。';
