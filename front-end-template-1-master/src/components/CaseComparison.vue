@@ -1,7 +1,7 @@
 <template>
   <section class="comparison-workspace">
     <header class="comparison-heading">
-      <div>
+      <div class="subview-heading-copy">
         <div class="kicker">DISEASE COMPARISON / 04</div>
         <h2>多维疾病对比分析</h2>
         <p>选择两种疾病，探索病例记录规模与关联医疗资源的分布差异。</p>
@@ -304,7 +304,7 @@ export default {
 <style scoped>
 .comparison-heading, .comparison-tools { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
 .comparison-tools /deep/ .el-button + .el-button { margin-left: 0; }
-.comparison-workspace { padding-top: 12px; color: #dceaff; }
+.comparison-workspace { padding-top: 20px; color: #dceaff; }
 .kicker { color: #64cce8; font-size: 11px; letter-spacing: 1.6px; }
 h2, h3 { color: #edf7ff; margin: 8px 0; }
 h2 { font-size: 24px; }
@@ -374,4 +374,45 @@ p { color: #97b3d4; font-size: 13px; line-height: 1.8; margin: 6px 0; }
 }
 @media(max-width:420px) { .metric-grid { grid-template-columns: 1fr; } }
 @media(prefers-reduced-motion:reduce) { .bar-fill { transition: none; } }
+
+/* Shared visual hierarchy: module title, secondary feature title, content headings. */
+.comparison-heading { margin-bottom: 20px; }
+.subview-heading-copy {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 320px;
+  min-width: 0;
+  padding-left: 16px;
+}
+.subview-heading-copy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2de6ef, rgba(45, 230, 239, .12));
+}
+.subview-heading-copy .kicker {
+  color: #79b7cf;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+.subview-heading-copy h2 {
+  margin: 8px 0 6px;
+  color: #67ddeb;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.subview-heading-copy p {
+  margin: 0;
+  color: #97b3d4;
+  line-height: 1.75;
+}
+@media (max-width: 700px) {
+  .subview-heading-copy { flex-basis: 100%; }
+  .subview-heading-copy h2 { font-size: 23px; }
+}
 </style>

@@ -1,7 +1,7 @@
 <template>
   <section class="search-workspace">
     <div class="search-heading">
-      <div>
+      <div class="subview-heading-copy">
         <div class="kicker">CASE SEARCH / 03</div>
         <h2>病例高级检索</h2>
         <p>在当前病例库中组合检索疾病、医院与科室，查看匹配记录。</p>
@@ -241,7 +241,7 @@ export default {
 </script>
 
 <style scoped>
-.search-workspace { padding-top: 12px; color: #dceaff; }
+.search-workspace { padding-top: 20px; color: #dceaff; }
 .search-heading, .results-heading, .filter-actions {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
 }
@@ -276,4 +276,45 @@ p, .muted { color: #97b3d4; font-size: 12px; line-height: 1.7; margin: 6px 0; }
 .detail-list b { color: #243850; overflow-wrap: anywhere; }
 @media(max-width: 1000px) { .filter-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 520px) { .filter-grid { grid-template-columns: 1fr; } .search-panel { padding: 14px; } }
+
+/* Shared visual hierarchy: module title, secondary feature title, content headings. */
+.search-heading { margin-bottom: 20px; }
+.subview-heading-copy {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 320px;
+  min-width: 0;
+  padding-left: 16px;
+}
+.subview-heading-copy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2de6ef, rgba(45, 230, 239, .12));
+}
+.subview-heading-copy .kicker {
+  color: #79b7cf;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+.subview-heading-copy h2 {
+  margin: 8px 0 6px;
+  color: #67ddeb;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.subview-heading-copy p {
+  margin: 0;
+  color: #97b3d4;
+  line-height: 1.75;
+}
+@media (max-width: 700px) {
+  .subview-heading-copy { flex-basis: 100%; }
+  .subview-heading-copy h2 { font-size: 23px; }
+}
 </style>

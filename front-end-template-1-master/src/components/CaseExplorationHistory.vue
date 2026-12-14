@@ -1,7 +1,7 @@
 <template>
   <section class="history-workspace">
     <header class="history-heading">
-      <div>
+      <div class="subview-heading-copy">
         <div class="kicker">EXPLORATION HISTORY / 05</div>
         <h2>探索历史与方案管理</h2>
         <p>保存的是探索条件，而不是病例快照。恢复方案时重新查询当前数据库。</p>
@@ -129,7 +129,7 @@ export default {
 </script>
 
 <style scoped>
-.history-workspace { padding-top: 12px; color: #dceaff; }
+.history-workspace { padding-top: 20px; color: #dceaff; }
 .history-heading, .history-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
 .kicker { color: #64cce8; font-size: 11px; letter-spacing: 1.6px; }
 h2 { margin: 8px 0; color: #edf7ff; font-size: 24px; }
@@ -157,4 +157,45 @@ p { font-size: 13px; color: #97b3d4; line-height: 1.7; margin: 6px 0; }
 .pagination /deep/ .el-pagination__total { color: #abc5e4; }
 .footnote { font-size: 12px; color: #8da9c9; margin-top: 14px; }
 @media(max-width:700px) { .history-panel { padding: 14px; } }
+
+/* Shared visual hierarchy: module title, secondary feature title, content headings. */
+.history-heading { margin-bottom: 20px; }
+.subview-heading-copy {
+  position: relative;
+  box-sizing: border-box;
+  flex: 1 1 320px;
+  min-width: 0;
+  padding-left: 16px;
+}
+.subview-heading-copy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #2de6ef, rgba(45, 230, 239, .12));
+}
+.subview-heading-copy .kicker {
+  color: #79b7cf;
+  font-size: 11px;
+  letter-spacing: 1.8px;
+}
+.subview-heading-copy h2 {
+  margin: 8px 0 6px;
+  color: #67ddeb;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.subview-heading-copy p {
+  margin: 0;
+  color: #97b3d4;
+  line-height: 1.75;
+}
+@media (max-width: 700px) {
+  .subview-heading-copy { flex-basis: 100%; }
+  .subview-heading-copy h2 { font-size: 23px; }
+}
 </style>

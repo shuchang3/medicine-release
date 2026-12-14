@@ -1,9 +1,12 @@
 <template>
   <section class="case-explore">
     <div class="page-heading">
-      <div>
+      <div class="page-heading-copy">
         <div class="eyebrow">MEDICAL CASE EXPLORATION / 01</div>
-        <h1>医疗病例智能探索与分析中心</h1>
+        <div class="page-title-row">
+          <i class="el-icon-data-analysis page-title-icon" aria-hidden="true"></i>
+          <h1>医疗病例智能探索与分析中心</h1>
+        </div>
         <p>基于现有病例库，探索疾病与医疗资源的分布特征</p>
       </div>
       <el-button type="primary" size="small" icon="el-icon-refresh"
@@ -212,7 +215,7 @@ export default {
   box-sizing: border-box;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 12px 30px 30px;
+  padding: 24px 30px 30px;
   color: #dceaff;
   font-family: "Microsoft YaHei", sans-serif;
 }
@@ -223,10 +226,30 @@ export default {
   flex-wrap: wrap;
   gap: 16px;
 }
-.page-heading { margin-bottom: 24px; }
-.eyebrow { color: #64cce8; font-size: 11px; letter-spacing: 1.8px; }
-.page-heading h1 { margin: 8px 0; font-size: 27px; color: #edf7ff; }
+.page-heading { margin-bottom: 28px; }
+.page-heading-copy { flex: 1 1 420px; min-width: 0; }
+.eyebrow { color: #64cce8; font-size: 11px; letter-spacing: 2px; }
+.page-title-row { display: flex; align-items: center; gap: 14px; margin: 12px 0; }
+.page-title-icon {
+  flex: 0 0 auto;
+  color: #25d5e6;
+  font-size: 40px;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(37, 213, 230, .16);
+}
+.page-heading h1 {
+  margin: 0;
+  min-width: 0;
+  font-size: 34px;
+  line-height: 1.3;
+  font-weight: 700;
+  color: #24e5ef;
+  text-shadow: 0 0 16px rgba(36, 229, 239, .14);
+}
 .page-heading p, .panel-heading p { margin: 0; color: #97b3d4; font-size: 13px; }
+.page-heading p { line-height: 1.8; }
+.explore-tabs { margin-top: 4px; }
+.explore-tabs /deep/ .el-tabs__header { margin-bottom: 18px; }
 .overview-body { min-height: 160px; }
 .explore-tabs /deep/ .el-tabs__item { color: #abc5e4; font-size: 15px; }
 .explore-tabs /deep/ .el-tabs__item.is-active,
@@ -251,7 +274,7 @@ export default {
 .card-note { color: #8da9c9; font-size: 12px; }
 .analysis-panel { padding: 24px; }
 .panel-heading { margin-bottom: 23px; }
-.panel-heading h2 { margin: 0 0 7px; font-size: 20px; }
+.panel-heading h2 { margin: 0 0 7px; font-size: 20px; color: #a0dfed; }
 .panel-count { color: #83d9ef; font-size: 13px; }
 .disease-row { display: flex; align-items: center; gap: 16px; margin: 18px 0; }
 .disease-name { width: 125px; flex-shrink: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
@@ -261,10 +284,16 @@ export default {
 .empty { padding: 30px 0; text-align: center; color: #8da9c9; }
 .footnote { margin: 18px 0; color: #8da9c9; font-size: 12px; line-height: 1.8; }
 @media (max-width: 900px) {
-  .case-explore { padding: 10px 12px 24px; }
+  .case-explore { padding: 18px 12px 24px; }
+  .page-heading h1 { font-size: 28px; }
+  .page-title-icon { font-size: 32px; }
+  .page-title-row { gap: 10px; }
   .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
+  .page-heading h1 { font-size: 23px; }
+  .page-title-icon { font-size: 27px; }
+  .page-heading-copy { flex-basis: 100%; }
   .summary-grid { grid-template-columns: 1fr; }
   .analysis-panel { padding: 14px; }
   .disease-name { width: 90px; }
