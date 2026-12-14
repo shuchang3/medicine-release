@@ -76,6 +76,10 @@ app.register_blueprint(drug_bp)
 
 # 兼容原项目 Vue 代理转发路径
 app.register_blueprint(drug_bp, url_prefix="/drug", name="drug_proxy")
+
+# ================= 病例智能探索模块 =================
+from blueprint.case_explore import case_explore_bp
+app.register_blueprint(case_explore_bp)
 # ================= [新增] AI 引擎初始化 =================
 ai_engine = None
 
