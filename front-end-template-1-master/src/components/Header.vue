@@ -1,7 +1,7 @@
 <template>
   <div id="header" >
       <div id="header-left">
-          <h1>医疗疾病数据分析大屏可视化系统</h1>
+          <h1><span class="system-header-title-nowrap">医疗疾病数据分析大屏可视化系统</span></h1>
       </div>
       <div id="header-nav">
             <div  :class="['header-nav-item',activePath == item.path ? 'active' : '','cool-border']" @click="routerChange(item.path)" v-for="item in routerLink">
@@ -134,4 +134,18 @@ export default {
         //     font-size: 17px;
         // }
     }
+</style>
+
+<style scoped>
+/* Keep the original white system title on one line at desktop widths. */
+.system-header-title-nowrap {
+  display: inline-block;
+  color: #ffffff;
+  font-size: clamp(13px, 1.25vw, 24px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+  white-space: nowrap;
+  vertical-align: middle;
+}
 </style>

@@ -5,9 +5,11 @@
 
 AI 对话模块交付材料：[交付索引](docs/ai对话功能补充说明，时序图和验收材料/AI对话模块-第6步交付清单.md) · [模块说明](docs/ai对话功能补充说明，时序图和验收材料/AI对话模块-模块说明.md) · [交互时序图](docs/ai对话功能补充说明，时序图和验收材料/AI对话模块-交互时序图.md) · [演示与答辩](docs/ai对话功能补充说明，时序图和验收材料/AI对话模块-演示与答辩材料.md) · [验收报告](docs/ai对话功能补充说明，时序图和验收材料/AI对话模块-第5步测试与验收报告.md)。
 
+病例智能探索模块交付材料：[需求与设计说明（含 UML）](docs/case_exploration_design.md) · [REST API 接口说明](docs/case_exploration_api.md) · [测试与交付验收](docs/case_exploration_acceptance.md)。
+
 ## 项目简介
 
-本项目是一个基于Python和Vue.js的医疗疾病数据分析可视化系统，集成了数据分析、机器学习预测、报告生成和AI智能对话等功能。系统采用深蓝色科技风格UI设计，提供直观的数据可视化展示和智能的医疗咨询服务。
+本项目是一个基于Python和Vue.js的医疗疾病数据分析可视化系统，集成了数据分析、机器学习预测、报告生成、AI智能对话和病例智能探索等功能。系统采用深蓝色科技风格UI设计，提供直观的数据可视化展示和智能的医疗咨询服务。
 
 ## 核心功能
 
@@ -44,6 +46,15 @@ AI 对话模块交付材料：[交付索引](docs/ai对话功能补充说明，�
 - **会话正确性**：历史按对话隔离，回复按原请求归属，等待时可切换其他对话
 - **异常恢复**：支持取消、重试、放弃和重连，断线后不自动重发旧问题
 
+### 6. 医疗病例智能探索与分析中心
+- **数据总览**：展示病例记录总数、疾病类别、关联医院、科室数量及疾病分布。
+- **关联图谱**：基于 ECharts 展示疾病与医院、科室在病例记录中的共现关系，支持节点交互、关联病例查看及检索联动。
+- **病例高级检索**：支持关键词、疾病、医院、科室组合筛选，病例编号排序、分页及基本信息查看。
+- **多维对比分析**：对比两种疾病的病例记录规模、医院与科室分布、共同资源及记录占比，支持图表与检索联动。
+- **探索历史**：支持检索、图谱、对比方案的保存、分页浏览、恢复与删除；恢复时根据保存的条件重新查询当前数据库。
+- **数据导出**：支持筛选后的病例基本信息和疾病对比统计 CSV 导出；检索导出最多 5000 条记录。
+- **数据边界**：原始 `cases` 表仅供本模块查询，探索方案独立保存至 `case_explore_history` 表，不保存病例正文或患者姓名。
+
 ## 技术栈
 
 ### 后端技术
@@ -79,7 +90,28 @@ AI 对话模块交付材料：[交付索引](docs/ai对话功能补充说明，�
 ├── requirements.txt             # Python 依赖包
 ├── .env                         # 环境配置文件（DeepSeek & 数据库等）
 ├── medicalinfo.sql              # MySQL 初始化脚本（病例数据表结构和示例数据）
+├── init_case_explore_history.py # 病例探索历史表增量初始化脚本
 ├── start-websocket.bat         # Windows 聊天服务启动脚本
+│
+├── blueprint/                   # 后端业务接口模块
+│   ├── case_explore.py           # 病例探索 Flask Blueprint（REST API）
+│   └── ...
+│
+├── case_exploration/            # 病例探索独立业务模块
+│   ├── __init__.py
+│   ├── service.py               # 应用服务与业务编排
+│   ├── repository.py            # SQL 查询、数据访问与事务管理
+│   └── domain.py                # 业务规则、策略模式与简单工厂模式
+│
+├── tests/                       # 自动化测试
+│   ├── test_case_explore*.py    # 病例探索模块回归测试
+│   └── ...
+│
+├── docs/                        # 项目设计、运行与交付文档
+│   ├── case_exploration_design.md
+│   ├── case_exploration_api.md
+│   ├── case_exploration_acceptance.md
+│   └── ...
 │
 ├── spiders/                     # 爬虫与定时任务模块
 │   ├── spiderMain.py            # 爬虫主程序（按疾病爬取病例）
@@ -119,10 +151,16 @@ AI 对话模块交付材料：[交付索引](docs/ai对话功能补充说明，�
         │   ├── Pred.vue         # 疾病预测
         │   ├── TableData.vue    # 数据管理
         │   ├── Report.vue       # 报告生成
-        │   └── AiChat.vue       # AI医疗助手
+        │   ├── AiChat.vue       # AI医疗助手
+        │   └── CaseExplore.vue  # 病例智能探索与分析中心
         │
         ├── components/          # 公共组件
         │   ├── Header.vue       # 导航栏
+        │   ├── CaseRelationGraph.vue      # 疾病关联图谱
+        │   ├── CaseSearch.vue            # 病例高级检索
+        │   ├── CaseComparison.vue        # 多维疾病对比
+        │   ├── CaseExplorationHistory.vue # 探索历史管理
+        │   ├── caseExploreCsv.js         # CSV 导出工具
         │   └── ...
         │
         └── assets/              # 静态资源
@@ -279,6 +317,17 @@ npm install
    SOURCE /path/to/medicalinfo.sql;
    ```
 
+#### 病例探索模块增量初始化
+
+完成 MySQL 基础数据库配置后，在项目根目录执行：
+
+```powershell
+.\venv\Scripts\python.exe init_case_explore_history.py
+```
+
+该脚本用于创建独立的 `case_explore_history` 表，可重复执行，不清空原有病例或已有探索历史。
+已部署的系统升级本模块时，无需重新导入 `medicalinfo.sql`，只需执行上述增量初始化并按正常方式启动或重启 Flask 服务。
+
 #### 4.2 启动后端服务
 
 打开两个终端，**都在项目根目录（与 `app.py` 同级）**。
@@ -381,6 +430,7 @@ Get-CimInstance Win32_Process -Filter "Name='python.exe' or Name='node.exe'" |
 3. **数据管理** - 查看和管理医疗数据记录
 4. **报告生成** - 生成数据分析报告
 5. **AI医疗助手** - 智能医疗咨询对话
+6. **病例智能探索** - 病例数据总览、关联图谱、高级检索、多维对比与探索历史
 
 ### AI医疗助手使用指南
 
@@ -401,6 +451,21 @@ Get-CimInstance Win32_Process -Filter "Name='python.exe' or Name='node.exe'" |
 - 体检报告解读
 - 疾病预防和健康管理
 - 医疗常识科普
+
+### 病例智能探索使用指南
+
+启动 Flask 后端与 Vue 前端后，在导航栏选择“病例智能探索”，或访问：
+http://localhost:8080/caseExplore 。
+
+| 功能 | 操作说明 |
+|---|---|
+| 数据总览 | 查看当前病例记录规模、疾病分布及关联资源统计，可刷新数据 |
+| 关联图谱 | 选择疾病，点击医院或科室节点查看关联病例，并进入高级检索 |
+| 病例高级检索 | 输入关键词或组合筛选条件，查看分页结果、基本信息或导出 CSV |
+| 多维对比分析 | 选择两种不同疾病，切换医院/科室维度、记录数/占比，查看对比结果及导出统计 |
+| 探索历史 | 保存当前探索条件，在历史列表中恢复或删除方案 |
+
+> 本模块统计的是数据库病例记录，并非去重患者数或疾病发病率。图谱边表示病例记录中的共现计数，不代表医学因果关系。历史方案只保存查询条件，恢复时以当前数据为准。当前历史记录为本地共享数据，未提供独立用户鉴权和隔离，不宜直接部署到公网或用于真实敏感医疗业务。
 
 ## 配置说明
 
@@ -528,6 +593,37 @@ npm install socket.io-client@4.5.4 --save
 2. 前端页面：在 `src/views/` 下创建Vue组件
 3. 路由配置：在 `src/router/index.js` 中添加路由
 
+### 病例探索模块架构与设计模式
+
+病例探索模块采用前后端分离与后端分层设计，前端通过现有 `/api` 代理访问 Flask Blueprint 的 `/case-explore` 接口，共实现 10 个 REST 路由。
+
+| 层次 | 对应实现 | 职责 |
+|---|---|---|
+| 表现层 | `CaseExplore.vue` 及各功能组件 | 页面交互、图表展示、组件联动 |
+| Controller | `blueprint/case_explore.py` | HTTP 参数处理、响应及异常处理 |
+| Service | `case_exploration/service.py` | 业务流程编排及统一业务入口 |
+| Repository | `case_exploration/repository.py` | 数据访问、参数化 SQL、连接与事务管理 |
+| Domain | `case_exploration/domain.py` | 纯业务规则、参数校验、图谱与对比构建、CSV 序列化 |
+
+- **策略模式（Strategy）**：针对检索、图谱和对比方案分别实现历史参数校验策略。
+- **简单工厂模式（Simple Factory）**：由 `HistoryPlanFactory` 根据探索类型创建对应策略。
+- **外观式应用服务（Facade-style Service）**：通过 `CaseExplorationService` 统一封装业务入口。
+- **Repository 模式与依赖注入**：集中数据库访问，并通过构造参数注入依赖，方便测试和维护。
+
+详细设计及 UML 源码见 [病例探索需求与设计说明](docs/case_exploration_design.md)。
+
+### 病例探索模块自动化测试
+
+在项目根目录、已安装项目依赖的 Python 虚拟环境中执行：
+
+```powershell
+.\venv\Scripts\python.exe -m unittest discover -s tests -p "test_case_explore*.py" -v
+```
+
+测试覆盖数据总览、关联图谱、高级检索、多维对比、历史管理、CSV 导出及分层业务逻辑。
+
+此前本地回归测试结果：**49 项测试全部通过（49/49）**。自动化测试使用 Mock、纯规则测试及测试数据库适配器等方式，不等同于真实 MySQL 和浏览器的全系统集成验收；完整验收场景见 [测试与交付验收](docs/case_exploration_acceptance.md)。
+
 ### 数据格式
 - API响应格式：JSON
 - 时间格式：ISO 8601
@@ -556,6 +652,13 @@ npm install socket.io-client@4.5.4 --save
 - 邮箱：[联系邮箱]
 
 ## 更新日志
+
+### 病例智能探索模块扩展
+- ✅ 新增病例智能探索一级页面及五个功能选项卡
+- ✅ 新增独立的病例探索 REST API、历史方案持久化及 CSV 导出
+- ✅ 完成分层架构、策略模式、简单工厂模式及模块设计文档
+- ✅ 完成 49 项本地自动化回归测试
+- ✅ 优化病例探索页面标题层级与系统导航栏标题样式
 
 ### v1.0.0 (2024-12)
 - ✅ 基础功能实现

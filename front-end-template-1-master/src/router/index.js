@@ -46,6 +46,12 @@ const routes = [
     component: () => import("../views/DrugStock.vue"),
     meta: { name: "药品库存管理" },
   },
+  {
+    path: "/caseExplore",
+    name: "CaseExplore",
+    component: () => import("../views/CaseExplore.vue"),
+    meta: { name: "病例智能探索" },
+  },
 ];
 const router = new VueRouter({
   mode: "history",
